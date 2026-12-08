@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de antecedentes | CLINICARE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f7f8;
+            font-family: Arial, sans-serif;
+            color: #263b43;
+        }
+
+        .encabezado {
+            background: linear-gradient(120deg, #07545d, #0b929c);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+        }
+
+        .paciente {
+            background: #eaf4f5;
+            border-left: 5px solid #087f8c;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tabla th {
+            background: #eaf4f5;
+            color: #17636b;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .tabla td {
+            vertical-align: middle;
+        }
+
+        .btn-clinicare {
+            background: #087f8c;
+            color: white;
+            border: none;
+        }
+
+        .btn-clinicare:hover {
+            background: #06636d;
+            color: white;
+        }
+
+        .tipo {
+            background: #d9f0f2;
+            color: #07545d;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 45px 15px;
+            color: #71858b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid px-4 px-lg-5 py-4">
+
+    <div class="encabezado">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="fw-bold mb-2">Historial de antecedentes médicos</h2>
+                <p class="mb-0">
+                    Información clínica registrada para el paciente seleccionado.
+                </p>
+            </div>
+
+            <a href="{{ url_for('antecedentes.index') }}"
+               class="btn btn-light">
+                Volver a pacientes
+            </a>
+        </div>
+    </div>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert alert-{{ categoria }} alert-dismissible fade show">
+                    {{ mensaje }}
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="paciente">
+        <h5 class="fw-bold mb-2">Información del paciente</h5>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <strong>Nombre completo:</strong>
+                {{ paciente.nombres }} {{ paciente.apellidos }}
+            </div>
+
+            <div class="col-md-3">
+                <strong>Documento:</strong>
+                {{ paciente.numero_documento }}
+            </div>
+
+            <div class="col-md-3">
+                <strong>Teléfono:</strong>
+                {{ paciente.telefono or 'No registrado' }}
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">Antecedentes registrados</h4>
+                <p class="text-secondary mb-0">
+                    Consulta los registros clínicos de este paciente.
+                </p>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge text-bg-info p-2">
+                    {{ antecedentes|length }} registros
+                </span>
+
+                <a href="{{ url_for('antecedentes.nuevo', id_paciente=paciente.id_paciente) }}"
+                   class="btn btn-clinicare">
+                    + Nuevo antecedente
+                </a>
+            </div>
+        </div>
+
+        {% if antecedentes %}
+
+        <div class="table-responsive">
+            <table class="table tabla table-hover">
+
+                <thead>
+                    <tr>
+                        <th>TIPO</th>
+                        <th>DESCRIPCIÓN</th>
+                        <th>FECHA DE REGISTRO</th>
+                        <th>REGISTRADO POR</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for antecedente in antecedentes %}
+                    <tr>
+
+                        <td>
+                            <span class="tipo">
+                                {{ antecedente.tipo }}
+                            </span>
+                        </td>
+
+                        <td style="min-width: 250px; white-space: pre-line;">
+                            {{ antecedente.descripcion }}
+                        </td>
+
+                        <td>
+                            {{ antecedente.fecha_registro.strftime('%d/%m/%Y %H:%M') }}
+                        </td>
+
+                        <td>
+                            {% if antecedente.usuario %}
+                                {{ antecedente.usuario.nombres }}
+                                {{ antecedente.usuario.apellidos }}
+                            {% else %}
+                                No disponible
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a href="{{ url_for('antecedentes.editar', id_antecedente=antecedente.id_antecedente) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('antecedentes.eliminar', id_antecedente=antecedente.id_antecedente) }}"
+                                      onsubmit="return confirm('¿Estás seguro de eliminar este antecedente?');">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger">
+                                        Eliminar
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="vacio">
+            <h5 class="fw-bold">No hay antecedentes registrados</h5>
+
+            <p>
+                Este paciente todavía no tiene antecedentes médicos registrados.
+            </p>
+
+            <a href="{{ url_for('antecedentes.nuevo', id_paciente=paciente.id_paciente) }}"
+               class="btn btn-clinicare">
+                Registrar primer antecedente
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <strong>Confidencialidad:</strong>
+        La información presentada corresponde a los registros ingresados
+        por profesionales médicos autorizados.
+    </div>
+
+</div>
+
+</body>
+</html>

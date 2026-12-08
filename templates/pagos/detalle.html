@@ -1,0 +1,155 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detalle del pago | CLINICARE{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <a href="{{ url_for('pagos.index') }}" class="text-decoration-none">
+            ← Volver al historial
+        </a>
+
+        <h2 class="fw-bold mt-3 mb-1">Detalle del pago</h2>
+        <p class="text-muted">
+            Información del registro de pago seleccionado.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+
+                    <h5 class="fw-bold mb-0">
+                        Pago #{{ pago.id_pago }}
+                    </h5>
+
+                    {% if pago.estado == "PAGADO" %}
+                        <span class="badge bg-success">PAGADO</span>
+                    {% elif pago.estado == "PENDIENTE" %}
+                        <span class="badge bg-warning text-dark">PENDIENTE</span>
+                    {% else %}
+                        <span class="badge bg-danger">ANULADO</span>
+                    {% endif %}
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="text-center py-3 mb-4 border-bottom">
+                        <p class="text-muted mb-1">Monto registrado</p>
+
+                        <h1 class="fw-bold text-success">
+                            Bs. {{ "%.2f"|format(pago.monto) }}
+                        </h1>
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Paciente</small>
+                            <p class="fw-semibold mb-0">
+                                {{ pago.paciente.nombres }}
+                                {{ pago.paciente.apellidos }}
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Documento</small>
+                            <p class="fw-semibold mb-0">
+                                {{ pago.paciente.numero_documento }}
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Consulta asociada</small>
+                            <p class="fw-semibold mb-0">
+                                {% if pago.consulta %}
+                                    Consulta #{{ pago.consulta.id_consulta }}
+                                {% else %}
+                                    Sin consulta asociada
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Método de pago</small>
+                            <p class="fw-semibold mb-0">
+                                {{ pago.metodo_pago }}
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Fecha de pago</small>
+                            <p class="fw-semibold mb-0">
+                                {{ pago.fecha_pago.strftime('%d/%m/%Y %H:%M') }}
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Registrado por</small>
+                            <p class="fw-semibold mb-0">
+                                {{ pago.usuario.nombres }}
+                                {{ pago.usuario.apellidos }}
+                            </p>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted">Referencia o comprobante</small>
+                            <p class="fw-semibold mb-0">
+                                {{ pago.referencia or "No especificada" }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                        <a
+                            href="{{ url_for('pagos.index') }}"
+                            class="btn btn-outline-secondary"
+                        >
+                            Volver al historial
+                        </a>
+
+                        {% if current_user.rol.nombre == "ADMINISTRADOR" and pago.estado != "ANULADO" %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('pagos.anular', id_pago=pago.id_pago) }}"
+                            onsubmit="return confirm('¿Estás seguro de que deseas anular este pago?');"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button type="submit" class="btn btn-danger">
+                                Anular pago
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

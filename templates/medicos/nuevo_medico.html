@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar médico | CLINICARE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #263746;
+        }
+
+        .encabezado {
+            background: #087f8c;
+            color: white;
+            padding: 25px 35px;
+        }
+
+        .encabezado h1 {
+            font-size: 25px;
+            font-weight: 700;
+            margin: 0 0 7px;
+        }
+
+        .encabezado p {
+            margin: 0;
+            opacity: .9;
+        }
+
+        .contenedor {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .titulo-seccion {
+            color: #087f8c;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 25px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5edf0;
+        }
+
+        .titulo-seccion:first-child {
+            margin-top: 0;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control, .form-select {
+            min-height: 45px;
+            border-radius: 8px;
+        }
+
+        textarea.form-control {
+            min-height: 90px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #087f8c;
+            box-shadow: 0 0 0 .2rem rgba(8,127,140,.12);
+        }
+
+        .btn-principal {
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 22px;
+            font-weight: 600;
+        }
+
+        .btn-principal:hover {
+            background: #066773;
+            color: white;
+        }
+
+        .btn-secundario {
+            background: #e9eff2;
+            color: #405461;
+            border-radius: 8px;
+            padding: 11px 22px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-secundario:hover {
+            background: #dce6ea;
+            color: #263746;
+        }
+
+        .ayuda {
+            font-size: 12px;
+            color: #71818c;
+            margin-top: 5px;
+        }
+
+        .alert {
+            border-radius: 9px;
+        }
+
+        @media (max-width: 600px) {
+            .encabezado {
+                padding: 22px 18px;
+            }
+
+            .tarjeta {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h1>Registrar nuevo médico</h1>
+        <p>Registra los datos personales y profesionales del médico.</p>
+    </header>
+
+    <main class="contenedor">
+
+        <div class="mb-3">
+            <a href="{{ url_for('medicos.especialidades') }}"
+               class="btn-secundario">
+                ← Volver a especialidades
+            </a>
+        </div>
+
+        <section class="tarjeta">
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% if mensajes %}
+                    {% for categoria, mensaje in mensajes %}
+                        <div class="alert alert-{{ categoria }} alert-dismissible fade show">
+                            {{ mensaje }}
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert">
+                            </button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <h2 class="titulo-seccion">Información personal</h2>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.nombres.label.text }}</label>
+                        {{ form.nombres(class="form-control", placeholder="Ingrese los nombres") }}
+                        {% for error in form.nombres.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.apellidos.label.text }}</label>
+                        {{ form.apellidos(class="form-control", placeholder="Ingrese los apellidos") }}
+                        {% for error in form.apellidos.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.email.label.text }}</label>
+                        {{ form.email(class="form-control", placeholder="medico@clinicare.com") }}
+                        {% for error in form.email.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.telefono.label.text }}</label>
+                        {{ form.telefono(class="form-control", placeholder="Número de contacto") }}
+                        {% for error in form.telefono.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <h2 class="titulo-seccion">Información profesional</h2>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.numero_licencia.label.text }}</label>
+                        {{ form.numero_licencia(class="form-control", placeholder="Número de licencia") }}
+                        {% for error in form.numero_licencia.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.id_especialidad.label.text }}</label>
+                        {{ form.id_especialidad(class="form-select") }}
+                        {% for error in form.id_especialidad.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                        <div class="ayuda">
+                            Solo se muestran especialidades activas.
+                        </div>
+                    </div>
+
+                </div>
+
+                <h2 class="titulo-seccion">Acceso al sistema</h2>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.password.label.text }}</label>
+                        {{ form.password(class="form-control", placeholder="Mínimo 8 caracteres") }}
+                        {% for error in form.password.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.confirmar_password.label.text }}</label>
+                        {{ form.confirmar_password(class="form-control", placeholder="Repita la contraseña") }}
+                        {% for error in form.confirmar_password.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+                    <a href="{{ url_for('medicos.especialidades') }}"
+                       class="btn-secundario">
+                        Cancelar
+                    </a>
+
+                    {{ form.submit(class="btn-principal") }}
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

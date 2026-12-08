@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialidades | CLINICARE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fa;
+            color: #243746;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #102d3b;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            padding: 0 12px 28px;
+            border-bottom: 1px solid #ffffff20;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 10px;
+            color: #a9c0ca;
+            margin-top: 5px;
+            font-weight: normal;
+        }
+
+        .menu-title {
+            color: #8199a5;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            padding: 27px 12px 12px;
+        }
+
+        .menu-link {
+            display: flex;
+            gap: 12px;
+            color: #c4d2d9;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            background: #087f8c;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            border-bottom: 1px solid #e9eef2;
+        }
+
+        .topbar small {
+            color: #82919c;
+            font-size: 11px;
+        }
+
+        .topbar h3 {
+            font-size: 16px;
+            margin-top: 4px;
+        }
+
+        .user strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .user span {
+            color: #82919c;
+            font-size: 11px;
+        }
+
+        .content {
+            padding: 35px;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: #087f8c;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+        }
+
+        .heading h1 {
+            font-size: 27px;
+            margin: 9px 0;
+        }
+
+        .heading p {
+            color: #82919c;
+            font-size: 13px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #06636e;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e9eef2;
+            border-radius: 13px;
+            padding: 24px;
+            box-shadow: 0 3px 12px #17384b08;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .panel-header h2 {
+            font-size: 17px;
+        }
+
+        .panel-header span {
+            color: #82919c;
+            font-size: 12px;
+        }
+
+        .search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .search input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #dce4e9;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search input:focus {
+            border-color: #087f8c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 12px;
+            background: #f7f9fb;
+            color: #738490;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 16px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid #edf1f4;
+            vertical-align: middle;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            background: #e5f5ec;
+            color: #197447;
+        }
+
+        .status-inactive {
+            background: #fce9e9;
+            color: #b42318;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 15px;
+            color: #82919c;
+        }
+
+        .empty h3 {
+            color: #243746;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .flash-success {
+            background: #e5f5ec;
+            color: #17663c;
+        }
+
+        .flash-warning {
+            background: #fff4dc;
+            color: #8a5a00;
+        }
+
+        .flash-danger {
+            background: #fce9e9;
+            color: #a52828;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .btn-editar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 15px;
+            background: #e8f7f8;
+            color: #087f8c;
+            border: 1px solid #b9e5e8;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all .25s ease;
+        }
+
+        .btn-editar:hover {
+            background: #087f8c;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .acciones-especialidad {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .acciones-especialidad form {
+            margin: 0;
+        }
+
+        .btn-desactivar {
+            padding: 9px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #fff1ed;
+            color: #c65338;
+            border: 1px solid #f3c9bd;
+            transition: all .25s ease;
+        }
+
+        .btn-desactivar:hover {
+            background: #c65338;
+            color: white;
+        }
+
+        .btn-reactivar {
+            padding: 9px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #e9f8ef;
+            color: #218653;
+            border: 1px solid #bce5cc;
+            transition: all .25s ease;
+        }
+
+        .btn-reactivar:hover {
+            background: #218653;
+            color: white;
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                font-size: 12px;
+                padding: 0 5px 20px;
+            }
+
+            .brand span,
+            .menu-title,
+            .menu-text {
+                display: none;
+            }
+
+            .menu-link {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .content {
+                padding: 20px 13px;
+            }
+
+            .heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .user {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            CLINICARE
+            <span>GESTIÓN MÉDICA INTEGRAL</span>
+        </div>
+
+        <div class="menu-title">GENERAL</div>
+
+        <a href="{{ url_for('dashboard.index') }}" class="menu-link">
+            <span>▦</span>
+            <span class="menu-text">Panel principal</span>
+        </a>
+
+        <div class="menu-title">GESTIÓN CLÍNICA</div>
+
+        <a href="{{ url_for('pacientes.index') }}" class="menu-link">
+            <span>♙</span>
+            <span class="menu-text">Pacientes</span>
+        </a>
+
+        <a href="{{ url_for('medicos.especialidades') }}" class="menu-link active">
+            <span>✚</span>
+            <span class="menu-text">Especialidades</span>
+        </a>
+
+        <a href="#" class="menu-link">
+            <span>♟</span>
+            <span class="menu-text">Médicos</span>
+        </a>
+
+        <a href="#" class="menu-link">
+            <span>▣</span>
+            <span class="menu-text">Citas médicas</span>
+        </a>
+
+        <div class="menu-title">ADMINISTRACIÓN</div>
+
+        <a href="#" class="menu-link">
+            <span>▧</span>
+            <span class="menu-text">Inventario</span>
+        </a>
+
+        <a href="#" class="menu-link">
+            <span>＄</span>
+            <span class="menu-text">Pagos</span>
+        </a>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <small>CLINICARE / GESTIÓN CLÍNICA</small>
+                <h3>Especialidades médicas</h3>
+            </div>
+
+            <div class="user">
+                <strong>{{ current_user.nombres }} {{ current_user.apellidos }}</strong>
+                <span>{{ current_user.rol.nombre }}</span>
+            </div>
+        </header>
+
+        <section class="content">
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensaje in mensajes %}
+                    <div class="flash flash-{{ categoria }}">
+                        {{ mensaje }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <div class="heading">
+                <div>
+                    <span class="eyebrow">GESTIÓN MÉDICA</span>
+                    <h1>Especialidades</h1>
+                    <p>Administra las áreas de atención médica del centro.</p>
+                </div>
+
+                <a href="{{ url_for('medicos.nueva_especialidad') }}"
+                   class="button">
+                    + Nueva especialidad
+                </a>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Directorio de especialidades</h2>
+                    <span>{{ especialidades|length }} registros encontrados</span>
+                </div>
+
+                <form method="GET"
+                      action="{{ url_for('medicos.especialidades') }}"
+                      class="search">
+
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ busqueda }}"
+                        placeholder="Buscar especialidad por nombre..."
+                    >
+
+                    <button type="submit" class="button">
+                        Buscar
+                    </button>
+
+                </form>
+
+                {% if especialidades %}
+
+                    <div class="table-container">
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Especialidad</th>
+                                    <th>Descripción</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for especialidad in especialidades %}
+                                    <tr>
+
+                                        <td>
+                                            <strong>{{ especialidad.nombre }}</strong>
+                                        </td>
+
+                                        <td>
+                                            {{ especialidad.descripcion or "Sin descripción" }}
+                                        </td>
+
+                                        <td>
+                                            {% if especialidad.activo %}
+                                                <span class="status">ACTIVA</span>
+                                            {% else %}
+                                                <span class="status status-inactive">INACTIVA</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <div class="acciones-especialidad">
+
+                                                {% if especialidad.activo %}
+
+                                                    <a href="{{ url_for('medicos.editar_especialidad', id_especialidad=especialidad.id_especialidad) }}"
+                                                       class="btn-editar">
+                                                        ✎ Editar
+                                                    </a>
+
+                                                    <form method="POST"
+                                                          action="{{ url_for('medicos.desactivar_especialidad', id_especialidad=especialidad.id_especialidad) }}"
+                                                          onsubmit="return confirm('¿Estás seguro de desactivar esta especialidad?');">
+
+                                                        <input type="hidden"
+                                                               name="csrf_token"
+                                                               value="{{ csrf_token() }}">
+
+                                                        <button type="submit" class="btn-desactivar">
+                                                            Desactivar
+                                                        </button>
+                                                    </form>
+
+                                                {% else %}
+
+                                                    <form method="POST"
+                                                          action="{{ url_for('medicos.reactivar_especialidad', id_especialidad=especialidad.id_especialidad) }}"
+                                                          onsubmit="return confirm('¿Deseas reactivar esta especialidad?');">
+
+                                                        <input type="hidden"
+                                                               name="csrf_token"
+                                                               value="{{ csrf_token() }}">
+
+                                                        <button type="submit" class="btn-reactivar">
+                                                            Reactivar
+                                                        </button>
+                                                    </form>
+
+                                                {% endif %}
+
+                                            </div>
+                                        </td>
+
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                {% else %}
+
+                    <div class="empty">
+                        <h3>No se encontraron especialidades</h3>
+                        <p>Registra una nueva especialidad para comenzar.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

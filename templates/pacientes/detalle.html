@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del paciente | CLINICARE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f7f9;
+            color: #193747;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 190px;
+            height: 100vh;
+            background: #103443;
+            color: white;
+            padding: 24px 14px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            font-weight: normal;
+            color: #a9c5cc;
+            margin-top: 4px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d5e5e9;
+            text-decoration: none;
+            padding: 12px;
+            margin-top: 7px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #078b91;
+            color: white;
+        }
+
+        .main {
+            margin-left: 190px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: white;
+            padding: 22px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e7edef;
+        }
+
+        .topbar small {
+            color: #82939a;
+            font-size: 10px;
+        }
+
+        .content {
+            padding: 30px;
+            max-width: 1100px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            font-size: 25px;
+            margin: 8px 0;
+        }
+
+        .heading p {
+            color: #819198;
+            font-size: 13px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 14px rgba(20, 55, 70, .04);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #edf1f3;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .field small {
+            display: block;
+            color: #84949b;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .field p {
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .button {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #078b91;
+            color: white;
+        }
+
+        .secondary {
+            background: #eaf1f3;
+            color: #34515d;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e5f6ed;
+            color: #16804b;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 65px;
+                padding: 15px 7px;
+            }
+
+            .brand {
+                font-size: 12px;
+            }
+
+            .brand small {
+                display: none;
+            }
+
+            .sidebar a {
+                font-size: 10px;
+                padding: 10px 4px;
+            }
+
+            .main {
+                margin-left: 65px;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        CLINICARE
+        <small>GESTIÓN MÉDICA INTEGRAL</small>
+    </div>
+
+    <a href="{{ url_for('dashboard.index') }}">Panel principal</a>
+    <a href="{{ url_for('pacientes.index') }}" class="active">Pacientes</a>
+    <a href="{{ url_for('pacientes.nuevo') }}">+ Nuevo paciente</a>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <small>CLINICARE / GESTIÓN CLÍNICA</small>
+            <p>Detalle del paciente</p>
+        </div>
+
+        <div>
+            <strong>{{ current_user.nombres }} {{ current_user.apellidos }}</strong>
+            <small style="display:block;">{{ current_user.rol.nombre }}</small>
+        </div>
+    </header>
+
+    <section class="content">
+
+        <div class="heading">
+            <div>
+                <small>GESTIÓN DE PACIENTES</small>
+                <h1>Información del paciente</h1>
+                <p>Consulta los datos registrados en el sistema.</p>
+            </div>
+
+            
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            {% if paciente.activo %}
+            <a class="button primary"
+                href="{{ url_for('pacientes.editar', id_paciente=paciente.id_paciente) }}">
+                Editar información
+            </a>
+
+            <form method="POST"
+                action="{{ url_for('pacientes.desactivar', id_paciente=paciente.id_paciente) }}"
+                onsubmit="return confirm('¿Estás seguro de desactivar este paciente?');">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <button type="submit"
+                        class="button"
+                        style="background:#fce9e9;color:#b42318;">
+                    Desactivar paciente
+                </button>
+        </form>
+
+    {% else %}
+
+        <form method="POST"
+            action="{{ url_for('pacientes.reactivar', id_paciente=paciente.id_paciente) }}"
+            onsubmit="return confirm('¿Deseas reactivar este paciente?');">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <button type="submit"
+                    class="button"
+                    style="background:#e5f6ed;color:#16804b;">
+                Reactivar paciente
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+        </div>
+
+        <div class="card">
+            <h3>Información personal</h3>
+
+            <div class="grid">
+
+                <div class="field">
+                    <small>Número de documento</small>
+                    <p>{{ paciente.numero_documento }}</p>
+                </div>
+
+                <div class="field">
+                    <small>Estado</small>
+                    <p>
+                        {% if paciente.activo %}
+                            <span class="status">ACTIVO</span>
+                        {% else %}
+                            <span class="status" style="background:#fce9e9;color:#b42318;">INACTIVO</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="field">
+                    <small>Nombres</small>
+                    <p>{{ paciente.nombres }}</p>
+                </div>
+
+                <div class="field">
+                    <small>Apellidos</small>
+                    <p>{{ paciente.apellidos }}</p>
+                </div>
+
+                <div class="field">
+                    <small>Fecha de nacimiento</small>
+                    <p>
+                        {{ paciente.fecha_nacimiento.strftime('%d/%m/%Y') if paciente.fecha_nacimiento else 'No registrado' }}
+                    </p>
+                </div>
+
+                <div class="field">
+                    <small>Sexo</small>
+                    <p>{{ paciente.sexo or 'No registrado' }}</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Información de contacto</h3>
+
+            <div class="grid">
+
+                <div class="field">
+                    <small>Teléfono</small>
+                    <p>{{ paciente.telefono or 'No registrado' }}</p>
+                </div>
+
+                <div class="field">
+                    <small>Correo electrónico</small>
+                    <p>{{ paciente.email or 'No registrado' }}</p>
+                </div>
+
+                <div class="field">
+                    <small>Dirección</small>
+                    <p>{{ paciente.direccion or 'No registrada' }}</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Contacto de emergencia</h3>
+
+            <div class="grid">
+
+                <div class="field">
+                    <small>Nombre del contacto</small>
+                    <p>{{ paciente.contacto_emergencia or 'No registrado' }}</p>
+                </div>
+
+                <div class="field">
+                    <small>Teléfono de emergencia</small>
+                    <p>{{ paciente.telefono_emergencia or 'No registrado' }}</p>
+                </div>
+
+            </div>
+        </div>
+
+        <a href="{{ url_for('pacientes.index') }}" class="button secondary">
+            Volver al directorio
+        </a>
+
+    </section>
+</main>
+
+</body>
+</html>

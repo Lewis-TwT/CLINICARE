@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CLINICARE{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        :root {
+            --primary: #087f8c;
+            --primary-dark: #06636e;
+            --background: #f4f7fa;
+            --sidebar: #102d3b;
+            --text: #243746;
+            --muted: #82919c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: var(--sidebar);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 30px;
+            border-bottom: 1px solid #ffffff18;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 11px;
+            color: #a9c0ca;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #8199a5;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 28px 12px 12px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #c4d2d9;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            transition: .2s;
+            cursor: pointer;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid #ffffff18;
+            padding-top: 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            min-height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 38px;
+            border-bottom: 1px solid #e9eef2;
+        }
+
+        .topbar small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .topbar h3 {
+            font-size: 17px;
+            margin-top: 3px;
+            margin-bottom: 0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #dff3f3;
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .user-info span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .content {
+            padding: 30px 38px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            background: #e5f5ec;
+            color: #17663c;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .content {
+                padding: 25px 18px;
+            }
+
+            .topbar {
+                padding: 12px 18px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                padding: 0 7px 20px;
+            }
+
+            .brand h2,
+            .brand span,
+            .menu-title,
+            .menu-link .menu-text {
+                display: none;
+            }
+
+            .menu-link {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .user-info .user-details {
+                display: none;
+            }
+
+            .content {
+                padding: 20px 12px;
+            }
+
+            .topbar {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">+</div>
+            <div>
+                <h2>CLINICARE</h2>
+                <span>GESTIÓN MÉDICA INTEGRAL</span>
+            </div>
+        </div>
+
+        <div class="menu-title">GENERAL</div>
+
+        <a href="{{ url_for('dashboard.index') }}" class="menu-link">
+            <span class="menu-icon">⌂</span>
+            <span class="menu-text">Panel principal</span>
+        </a>
+
+        <div class="menu-title">GESTIÓN CLÍNICA</div>
+
+        <a href="{{ url_for('pacientes.index') }}" class="menu-link">
+            <span class="menu-icon">♙</span>
+            <span class="menu-text">Pacientes</span>
+        </a>
+
+        <!-- ENLACE DIRECTO AL MÓDULO DE MÉDICOS -->
+        <a href="/medicos/" class="menu-link">
+            <span class="menu-icon">✚</span>
+            <span class="menu-text">Médicos</span>
+        </a>
+
+        <a href="{{ url_for('consultorios.index') }}" class="menu-link">
+            <span class="menu-icon">⌂</span>
+            <span class="menu-text">Consultorios</span>
+        </a>
+
+        <a href="{{ url_for('citas.listado_citas') }}" class="menu-link">
+            <span class="menu-icon">▦</span>
+            <span class="menu-text">Citas médicas</span>
+        </a>
+
+        <a href="{{ url_for('consultas.index') }}" class="menu-link">
+            <span class="menu-icon">▤</span>
+            <span class="menu-text">Consultas clínicas</span>
+        </a>
+
+        {% if current_user.rol and current_user.rol.nombre == 'MEDICO' %}
+        <a href="{{ url_for('antecedentes.index') }}" class="menu-link">
+            <span class="menu-icon">▣</span>
+            <span class="menu-text">Antecedentes médicos</span>
+        </a>
+        {% endif %}
+
+        {% if current_user.rol and current_user.rol.nombre in ['ADMINISTRADOR', 'FARMACIA', 'CAJERO'] %}
+
+        <div class="menu-title">ADMINISTRACIÓN</div>
+
+        {% if current_user.rol.nombre in ['ADMINISTRADOR', 'FARMACIA'] %}
+        <a href="{{ url_for('inventario.index') }}" class="menu-link">
+            <span class="menu-icon">▥</span>
+            <span class="menu-text">Inventario</span>
+        </a>
+        {% endif %}
+
+        {% if current_user.rol.nombre in ['ADMINISTRADOR', 'CAJERO'] %}
+        <a href="{{ url_for('pagos.index') }}" class="menu-link">
+            <span class="menu-icon">Bs</span>
+            <span class="menu-text">Pagos</span>
+        </a>
+        {% endif %}
+
+        {% endif %}
+
+        <div class="sidebar-footer">
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <button type="submit" class="menu-link logout-btn">
+                    <span class="menu-icon">⇥</span>
+                    <span class="menu-text">Cerrar sesión</span>
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <small>CLINICARE / SISTEMA</small>
+                <h3>{% block page_heading %}Gestión clínica{% endblock %}</h3>
+            </div>
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    {{ current_user.nombres[0]|upper }}{{ current_user.apellidos[0]|upper }}
+                </div>
+
+                <div class="user-details">
+                    <strong>{{ current_user.nombres }} {{ current_user.apellidos }}</strong>
+                    <span>{{ current_user.rol.nombre if current_user.rol else 'Usuario' }}</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensaje in mensajes %}
+                    <div class="alert alert-{{ categoria }} alert-dismissible fade show" role="alert">
+                        {{ mensaje }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

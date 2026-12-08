@@ -1,0 +1,159 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pagos | CLINICARE{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de pagos</h2>
+            <p class="text-muted mb-0">
+                Registro y seguimiento de los pagos de los pacientes.
+            </p>
+        </div>
+
+        <a href="{{ url_for('pagos.nuevo') }}" class="btn btn-primary">
+            + Registrar pago
+        </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Total recaudado</p>
+                    <h3 class="fw-bold text-success mb-0">
+                        Bs. {{ "%.2f"|format(total_pagado) }}
+                    </h3>
+                    <small class="text-muted">
+                        Pagos registrados como pagados
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Cantidad de registros</p>
+                    <h3 class="fw-bold mb-0">{{ pagos|length }}</h3>
+                    <small class="text-muted">
+                        Historial general de pagos
+                    </small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Historial de pagos</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if pagos %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>N.º</th>
+                            <th>Paciente</th>
+                            <th>Consulta</th>
+                            <th>Fecha</th>
+                            <th>Monto</th>
+                            <th>Método</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for pago in pagos %}
+
+                        <tr>
+                            <td>#{{ pago.id_pago }}</td>
+
+                            <td>
+                                <strong>
+                                    {{ pago.paciente.nombres }}
+                                    {{ pago.paciente.apellidos }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {% if pago.consulta %}
+                                    #{{ pago.consulta.id_consulta }}
+                                {% else %}
+                                    <span class="text-muted">General</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ pago.fecha_pago.strftime('%d/%m/%Y %H:%M') }}
+                            </td>
+
+                            <td class="fw-bold">
+                                Bs. {{ "%.2f"|format(pago.monto) }}
+                            </td>
+
+                            <td>{{ pago.metodo_pago }}</td>
+
+                            <td>
+                                {% if pago.estado == "PAGADO" %}
+                                    <span class="badge bg-success">Pagado</span>
+                                {% elif pago.estado == "PENDIENTE" %}
+                                    <span class="badge bg-warning text-dark">Pendiente</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Anulado</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a
+                                    href="{{ url_for('pagos.detalle', id_pago=pago.id_pago) }}"
+                                    class="btn btn-sm btn-outline-primary"
+                                >
+                                    Ver detalle
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+                <h5 class="text-muted">Todavía no hay pagos registrados</h5>
+                <p class="text-muted">
+                    Cuando registres un pago, aparecerá en este historial.
+                </p>
+                <a href="{{ url_for('pagos.nuevo') }}" class="btn btn-primary">
+                    Registrar primer pago
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

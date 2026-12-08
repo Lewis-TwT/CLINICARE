@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block title %}Historial de movimientos | CLINICARE{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <a href="{{ url_for('inventario.detalle', id_medicamento=medicamento.id_medicamento) }}"
+           class="text-decoration-none">
+            ← Volver al medicamento
+        </a>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mt-3">
+            <div>
+                <h2 class="fw-bold mb-1">Historial de movimientos</h2>
+                <p class="text-muted mb-0">{{ medicamento.nombre }}</p>
+            </div>
+
+            {% if medicamento.activo %}
+                <a href="{{ url_for('movimientos.nuevo', id_medicamento=medicamento.id_medicamento) }}"
+                   class="btn btn-primary mt-3 mt-md-0">
+                    + Nuevo movimiento
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Stock actual</p>
+                    <h3 class="fw-bold mb-0">{{ medicamento.stock_actual }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Stock mínimo</p>
+                    <h3 class="fw-bold mb-0">{{ medicamento.stock_minimo }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Movimientos registrados</p>
+                    <h3 class="fw-bold mb-0">{{ movimientos|length }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Registro de operaciones</h5>
+        </div>
+
+        <div class="card-body p-0">
+            {% if movimientos %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Fecha y hora</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Responsable</th>
+                                <th>Motivo</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for movimiento in movimientos %}
+                                <tr>
+                                    <td>
+                                        {{ movimiento.fecha_movimiento.strftime('%d/%m/%Y %H:%M') }}
+                                    </td>
+
+                                    <td>
+                                        {% if movimiento.tipo == 'ENTRADA' %}
+                                            <span class="badge bg-success">Entrada</span>
+                                        {% elif movimiento.tipo == 'SALIDA' %}
+                                            <span class="badge bg-danger">Salida</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ movimiento.tipo }}</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td class="fw-bold">
+                                        {% if movimiento.tipo == 'ENTRADA' %}
+                                            <span class="text-success">+{{ movimiento.cantidad }}</span>
+                                        {% elif movimiento.tipo == 'SALIDA' %}
+                                            <span class="text-danger">-{{ movimiento.cantidad }}</span>
+                                        {% else %}
+                                            {{ movimiento.cantidad }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {{ movimiento.usuario.nombres }}
+                                        {{ movimiento.usuario.apellidos }}
+                                    </td>
+
+                                    <td>{{ movimiento.motivo or 'Sin motivo especificado' }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <h5 class="text-muted">Todavía no hay movimientos</h5>
+                    <p class="text-muted mb-0">
+                        Cuando registres una entrada o salida, aparecerá en este historial.
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

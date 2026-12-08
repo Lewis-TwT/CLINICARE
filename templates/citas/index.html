@@ -1,0 +1,603 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gestión de citas | CLINICARE{% endblock %}
+
+{% block page_heading %}Gestión de citas médicas{% endblock %}
+
+{% block extra_css %}
+<style>
+    .citas-page {
+        width: 100%;
+    }
+
+    .citas-header {
+        background: linear-gradient(120deg, #087f8c, #0ca6a6);
+        color: white;
+        padding: 28px;
+        border-radius: 15px;
+        margin-bottom: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        box-shadow: 0 5px 18px rgba(8, 127, 140, .12);
+    }
+
+    .citas-header h2 {
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .citas-header p {
+        font-size: 13px;
+        margin: 0;
+        color: rgba(255,255,255,.88);
+    }
+
+    .citas-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-clinicare {
+        background: white;
+        color: #087f8c;
+        border: 1px solid white;
+        border-radius: 8px;
+        padding: 11px 16px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: .2s;
+    }
+
+    .btn-clinicare:hover {
+        background: #eaf7f7;
+        color: #06636d;
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary-clinicare {
+        background: rgba(255,255,255,.13);
+        color: white;
+        border: 1px solid rgba(255,255,255,.6);
+        border-radius: 8px;
+        padding: 10px 15px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .btn-secondary-clinicare:hover {
+        background: rgba(255,255,255,.25);
+        color: white;
+    }
+
+    .citas-card {
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #e8eef2;
+        box-shadow: 0 4px 18px rgba(30, 55, 70, .045);
+        overflow: hidden;
+    }
+
+    .citas-card-header {
+        padding: 22px 24px;
+        border-bottom: 1px solid #edf1f4;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .citas-card-header h5 {
+        margin: 0 0 5px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #243746;
+    }
+
+    .citas-card-header p {
+        color: #82919c;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .citas-counter {
+        background: #e5f5f5;
+        color: #087f8c;
+        border-radius: 20px;
+        padding: 8px 13px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .citas-filter {
+        padding: 18px 24px;
+        background: #f9fbfc;
+        border-bottom: 1px solid #edf1f4;
+    }
+
+    .citas-filter label {
+        display: block;
+        color: #526674;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .citas-filter select {
+        width: 100%;
+        max-width: 300px;
+        border: 1px solid #dce5ea;
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: #344b59;
+        font-size: 13px;
+        background: white;
+        outline: none;
+    }
+
+    .citas-filter select:focus {
+        border-color: #087f8c;
+        box-shadow: 0 0 0 3px rgba(8,127,140,.1);
+    }
+
+    .table-responsive {
+        width: 100%;
+    }
+
+    .citas-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1050px;
+    }
+
+    .citas-table thead th {
+        background: #eaf4f5;
+        color: #17636b;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        padding: 15px 13px;
+        border-bottom: 1px solid #e1ebed;
+        white-space: nowrap;
+    }
+
+    .citas-table tbody td {
+        padding: 15px 13px;
+        border-bottom: 1px solid #edf1f4;
+        font-size: 12px;
+        color: #405563;
+        vertical-align: middle;
+    }
+
+    .citas-table tbody tr:hover {
+        background: #f8fcfc;
+    }
+
+    .cita-id {
+        color: #087f8c;
+        font-weight: 700;
+    }
+
+    .cita-persona {
+        color: #243746;
+        font-weight: 600;
+    }
+
+    .cita-secundario {
+        display: block;
+        color: #91a0a9;
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .estado-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .estado-programada {
+        background: #fff3d9;
+        color: #9b6900;
+    }
+
+    .estado-confirmada {
+        background: #dff3f3;
+        color: #087f8c;
+    }
+
+    .estado-atendida {
+        background: #e1f5e8;
+        color: #237444;
+    }
+
+    .estado-cancelada {
+        background: #fce8e8;
+        color: #b33b3b;
+    }
+
+    .estado-ausente {
+        background: #ececf5;
+        color: #66668d;
+    }
+
+    .acciones-cita {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .acciones-cita form {
+        margin: 0;
+    }
+
+    .accion-btn {
+        border: none;
+        border-radius: 6px;
+        padding: 7px 9px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+    .accion-editar {
+        background: #e5f1ff;
+        color: #2465a4;
+    }
+
+    .accion-confirmar {
+        background: #e0f4f2;
+        color: #087f8c;
+    }
+
+    .accion-atender {
+        background: #e2f5e8;
+        color: #237444;
+    }
+
+    .accion-ausente {
+        background: #f0eff8;
+        color: #66668d;
+    }
+
+    .accion-cancelar {
+        background: #fce8e8;
+        color: #b33b3b;
+    }
+
+    .accion-btn:hover {
+        filter: brightness(.94);
+        transform: translateY(-1px);
+    }
+
+    .sin-acciones {
+        color: #a0abb2;
+        font-size: 11px;
+    }
+
+    .citas-empty {
+        text-align: center;
+        padding: 55px 20px;
+        color: #82919c;
+    }
+
+    .citas-empty .empty-icon {
+        font-size: 45px;
+        margin-bottom: 14px;
+        color: #9bbfc3;
+    }
+
+    .citas-empty h5 {
+        color: #405563;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .citas-empty p {
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 700px) {
+        .citas-header {
+            padding: 21px;
+        }
+
+        .citas-header h2 {
+            font-size: 20px;
+        }
+
+        .citas-card-header,
+        .citas-filter {
+            padding: 16px;
+        }
+
+        .citas-filter select {
+            max-width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="citas-page">
+
+    <div class="citas-header">
+        <div>
+            <h2>
+                <i class="bi bi-calendar2-check me-2"></i>
+                Gestión de citas médicas
+            </h2>
+            <p>Administra, consulta y actualiza las citas de los pacientes.</p>
+        </div>
+
+        <div class="citas-actions">
+            <a href="{{ url_for('citas.horarios') }}"
+               class="btn-secondary-clinicare">
+                <i class="bi bi-clock-history"></i>
+                Horarios médicos
+            </a>
+
+            <a href="{{ url_for('citas.nueva_cita') }}"
+               class="btn-clinicare">
+                <i class="bi bi-plus-circle"></i>
+                Registrar nueva cita
+            </a>
+        </div>
+    </div>
+
+    <div class="citas-card">
+
+        <div class="citas-card-header">
+            <div>
+                <h5>
+                    <i class="bi bi-list-check me-2 text-success"></i>
+                    Listado de citas registradas
+                </h5>
+                <p>Consulta y administra las citas registradas en el sistema.</p>
+            </div>
+
+            <span class="citas-counter">
+                <i class="bi bi-calendar-event me-1"></i>
+                {{ citas|length }} citas encontradas
+            </span>
+        </div>
+
+        <div class="citas-filter">
+            <form method="GET" action="{{ url_for('citas.listado_citas') }}">
+                <label for="estado">
+                    <i class="bi bi-funnel me-1"></i>
+                    Filtrar citas por estado
+                </label>
+
+                <select name="estado" id="estado"
+                        onchange="this.form.submit()">
+
+                    <option value="TODAS" {% if estado == 'TODAS' %}selected{% endif %}>
+                        Todas las citas
+                    </option>
+
+                    <option value="PROGRAMADA" {% if estado == 'PROGRAMADA' %}selected{% endif %}>
+                        Programadas
+                    </option>
+
+                    <option value="CONFIRMADA" {% if estado == 'CONFIRMADA' %}selected{% endif %}>
+                        Confirmadas
+                    </option>
+
+                    <option value="ATENDIDA" {% if estado == 'ATENDIDA' %}selected{% endif %}>
+                        Atendidas
+                    </option>
+
+                    <option value="CANCELADA" {% if estado == 'CANCELADA' %}selected{% endif %}>
+                        Canceladas
+                    </option>
+
+                    <option value="AUSENTE" {% if estado == 'AUSENTE' %}selected{% endif %}>
+                        Ausentes
+                    </option>
+
+                </select>
+            </form>
+        </div>
+
+        {% if citas %}
+
+        <div class="table-responsive">
+            <table class="citas-table">
+
+                <thead>
+                    <tr>
+                        <th>N.º</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Consultorio</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Motivo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for cita in citas %}
+                    <tr>
+
+                        <td>
+                            <span class="cita-id">#{{ cita.id_cita }}</span>
+                        </td>
+
+                        <td>
+                            <span class="cita-persona">
+                                {{ cita.paciente.nombres }}
+                                {{ cita.paciente.apellidos }}
+                            </span>
+                            <span class="cita-secundario">
+                                CI: {{ cita.paciente.numero_documento }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="cita-persona">
+                                Dr. {{ cita.medico.usuario.nombres }}
+                                {{ cita.medico.usuario.apellidos }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ cita.consultorio.nombre }}
+                        </td>
+
+                        <td>
+                            {{ cita.fecha_hora.astimezone(zona).strftime('%d/%m/%Y') }}
+                        </td>
+
+                        <td>
+                            {{ cita.fecha_hora.astimezone(zona).strftime('%H:%M') }}
+                        </td>
+
+                        <td>
+                            {{ cita.motivo }}
+                        </td>
+
+                        <td>
+                            {% if cita.estado == 'PROGRAMADA' %}
+                                <span class="estado-badge estado-programada">Programada</span>
+                            {% elif cita.estado == 'CONFIRMADA' %}
+                                <span class="estado-badge estado-confirmada">Confirmada</span>
+                            {% elif cita.estado == 'ATENDIDA' %}
+                                <span class="estado-badge estado-atendida">Atendida</span>
+                            {% elif cita.estado == 'CANCELADA' %}
+                                <span class="estado-badge estado-cancelada">Cancelada</span>
+                            {% elif cita.estado == 'AUSENTE' %}
+                                <span class="estado-badge estado-ausente">Ausente</span>
+                            {% else %}
+                                <span class="estado-badge">{{ cita.estado }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="acciones-cita">
+
+                                {% if cita.estado == 'PROGRAMADA' or cita.estado == 'CONFIRMADA' %}
+
+                                    <a href="{{ url_for('citas.editar_cita', id_cita=cita.id_cita) }}"
+                                       class="accion-btn accion-editar">
+                                        <i class="bi bi-pencil-square"></i>
+                                        Editar
+                                    </a>
+
+                                    {% if cita.estado == 'PROGRAMADA' %}
+                                    <form method="POST"
+                                          action="{{ url_for('citas.cambiar_estado_cita', id_cita=cita.id_cita, nuevo_estado='CONFIRMADA') }}"
+                                          onsubmit="return confirmarAccion('¿Confirmar esta cita?');">
+
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <button type="submit" class="accion-btn accion-confirmar">
+                                            <i class="bi bi-check-circle"></i>
+                                            Confirmar
+                                        </button>
+                                    </form>
+                                    {% endif %}
+
+                                    <form method="POST"
+                                          action="{{ url_for('citas.cambiar_estado_cita', id_cita=cita.id_cita, nuevo_estado='ATENDIDA') }}"
+                                          onsubmit="return confirmarAccion('¿Marcar esta cita como atendida?');">
+
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <button type="submit" class="accion-btn accion-atender">
+                                            <i class="bi bi-clipboard-check"></i>
+                                            Atendida
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{{ url_for('citas.cambiar_estado_cita', id_cita=cita.id_cita, nuevo_estado='AUSENTE') }}"
+                                          onsubmit="return confirmarAccion('¿Registrar al paciente como ausente?');">
+
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <button type="submit" class="accion-btn accion-ausente">
+                                            <i class="bi bi-person-x"></i>
+                                            Ausente
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{{ url_for('citas.cambiar_estado_cita', id_cita=cita.id_cita, nuevo_estado='CANCELADA') }}"
+                                          onsubmit="return confirmarAccion('¿Cancelar esta cita?');">
+
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <button type="submit" class="accion-btn accion-cancelar">
+                                            <i class="bi bi-x-circle"></i>
+                                            Cancelar
+                                        </button>
+                                    </form>
+
+                                {% else %}
+                                    <span class="sin-acciones">Sin acciones</span>
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="citas-empty">
+            <div class="empty-icon">
+                <i class="bi bi-calendar2-x"></i>
+            </div>
+
+            <h5>No se encontraron citas</h5>
+
+            <p>
+                No existen citas registradas para el filtro seleccionado.
+            </p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+    function confirmarAccion(mensaje) {
+        return confirm(mensaje);
+    }
+</script>
+{% endblock %}

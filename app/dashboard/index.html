@@ -1,0 +1,294 @@
+
+{% extends "base.html" %}
+
+{% block title %}Panel principal | CLINICARE{% endblock %}
+{% block page_heading %}Panel de control{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+    .welcome {
+        background: linear-gradient(110deg, #087f8c, #075e68);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 28px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+        font-weight: 750;
+        margin-bottom: 9px;
+    }
+
+    .welcome p {
+        color: #d5eeee;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 17px;
+        font-weight: 750;
+        margin-bottom: 18px;
+        color: #243746;
+    }
+
+    .stat-card,
+    .module-card {
+        background: white;
+        border: 1px solid #e9eff1;
+        border-radius: 13px;
+        padding: 21px;
+        height: 100%;
+    }
+
+    .stat-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        background: #e5f4f4;
+        color: #087f8c;
+        font-size: 21px;
+        margin-bottom: 17px;
+    }
+
+    .stat-label {
+        color: #82919c;
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+    .stat-value {
+        font-size: 27px;
+        font-weight: 750;
+        color: #243746;
+    }
+
+    .module-card {
+        transition: .2s;
+    }
+
+    .module-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 25px rgba(30, 70, 80, .07);
+    }
+
+    .module-icon {
+        font-size: 25px;
+        color: #087f8c;
+    }
+
+    .module-card h5 {
+        font-size: 15px;
+        font-weight: 750;
+        margin: 15px 0 8px;
+    }
+
+    .module-card p {
+        font-size: 12px;
+        color: #82919c;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    .module-link {
+        color: #087f8c;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .module-link:hover {
+        color: #075e68;
+    }
+
+    @media(max-width: 600px) {
+        .welcome {
+            padding: 22px;
+        }
+
+        .welcome h1 {
+            font-size: 21px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+    <h1>Bienvenido a CLINICARE</h1>
+    <p>
+        Administra las operaciones de tu centro médico desde
+        una plataforma centralizada.
+    </p>
+</section>
+
+<h4 class="section-title">Resumen general</h4>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="stat-label">Pacientes registrados</div>
+            <div class="stat-value">
+                {{ total_pacientes|default('—', true) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            <div class="stat-label">Citas programadas</div>
+            <div class="stat-value">
+                {{ total_citas|default('—', true) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-person-badge"></i>
+            </div>
+            <div class="stat-label">Médicos registrados</div>
+            <div class="stat-value">
+                {{ total_medicos|default('—', true) }}
+            </div>
+        </div>
+    </div>
+
+    {% if current_user.rol and current_user.rol.nombre in ['ADMINISTRADOR', 'FARMACIA'] %}
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-capsule"></i>
+            </div>
+            <div class="stat-label">Medicamentos disponibles</div>
+            <div class="stat-value">
+                {{ total_medicamentos|default('—', true) }}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<h4 class="section-title">Módulos del sistema</h4>
+
+<div class="row g-3">
+
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="module-card">
+            <i class="bi bi-people module-icon"></i>
+            <h5>Gestión de pacientes</h5>
+            <p>
+                Registra pacientes y administra sus datos personales
+                y antecedentes médicos.
+            </p>
+            <a href="{{ url_for('pacientes.index') }}" class="module-link">
+                Abrir módulo <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="module-card">
+            <i class="bi bi-person-badge module-icon"></i>
+            <h5>Gestión de médicos</h5>
+            <p>
+                Consulta y administra la información de los
+                profesionales médicos.
+            </p>
+            <a href="/medicos/" class="module-link">
+                Abrir módulo <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="module-card">
+            <i class="bi bi-building module-icon"></i>
+            <h5>Consultorios</h5>
+            <p>
+                Administra los espacios destinados a la
+                atención médica.
+            </p>
+            <a href="{{ url_for('consultorios.index') }}" class="module-link">
+                Abrir módulo <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="module-card">
+            <i class="bi bi-calendar-check module-icon"></i>
+            <h5>Agenda de citas</h5>
+            <p>
+                Programa y consulta las citas médicas
+                de los pacientes.
+            </p>
+            <a href="{{ url_for('citas.listado_citas') }}" class="module-link">
+                Abrir módulo <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="module-card">
+            <i class="bi bi-clipboard2-pulse module-icon"></i>
+            <h5>Consultas clínicas</h5>
+            <p>
+                Consulta los registros clínicos y la información
+                documentada.
+            </p>
+            <a href="{{ url_for('consultas.index') }}" class="module-link">
+                Abrir módulo <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    {% if current_user.rol and current_user.rol.nombre in ['ADMINISTRADOR', 'FARMACIA'] %}
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="module-card">
+            <i class="bi bi-capsule module-icon"></i>
+            <h5>Inventario</h5>
+            <p>
+                Controla los medicamentos y sus existencias.
+            </p>
+            <a href="{{ url_for('inventario.index') }}" class="module-link">
+                Abrir módulo <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if current_user.rol and current_user.rol.nombre in ['ADMINISTRADOR', 'CAJERO'] %}
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="module-card">
+            <i class="bi bi-cash-stack module-icon"></i>
+            <h5>Pagos</h5>
+            <p>
+                Registra y consulta las operaciones económicas.
+            </p>
+            <a href="{{ url_for('pagos.index') }}" class="module-link">
+                Abrir módulo <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

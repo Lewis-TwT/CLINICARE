@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de consulta | CLINICARE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f7f8;
+            color: #263b43;
+            font-family: Arial, sans-serif;
+        }
+
+        .encabezado {
+            background: linear-gradient(120deg, #087f8c, #0ca6a6);
+            color: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+            margin-bottom: 22px;
+        }
+
+        .titulo-seccion {
+            color: #087f8c;
+            font-weight: bold;
+            border-bottom: 1px solid #e5eeee;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .dato {
+            background: #f0f8f8;
+            padding: 15px;
+            border-radius: 10px;
+            height: 100%;
+        }
+
+        .dato small {
+            display: block;
+            color: #71858b;
+            margin-bottom: 6px;
+        }
+
+        .dato p {
+            margin: 0;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .dato strong {
+            overflow-wrap: anywhere;
+        }
+
+        .btn-clinicare {
+            background: #087f8c;
+            color: white;
+            border: none;
+        }
+
+        .btn-clinicare:hover {
+            background: #06636d;
+            color: white;
+        }
+
+        .vacio {
+            color: #87969a;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <div class="encabezado">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h2 class="fw-bold mb-2">Detalle de consulta médica</h2>
+                <p class="mb-0">
+                    Información clínica registrada en CLINICARE.
+                </p>
+            </div>
+
+            <a href="{{ url_for('consultas.index') }}"
+               class="btn btn-light">
+                Volver a consultas
+            </a>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <h5 class="titulo-seccion">Datos del paciente y la atención</h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="dato">
+                    <small>Paciente</small>
+                    <strong>
+                        {{ consulta.cita.paciente.nombres }}
+                        {{ consulta.cita.paciente.apellidos }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="dato">
+                    <small>Documento</small>
+                    <strong>
+                        {{ consulta.cita.paciente.numero_documento }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dato">
+                    <small>Médico</small>
+                    <strong>
+                        {{ consulta.cita.medico.usuario.nombres }}
+                        {{ consulta.cita.medico.usuario.apellidos }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dato">
+                    <small>Consultorio</small>
+                    <strong>{{ consulta.cita.consultorio.nombre }}</strong>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dato">
+                    <small>Fecha de consulta</small>
+                    <strong>
+                        {{ consulta.fecha_consulta.strftime('%d/%m/%Y %H:%M') }}
+                    </strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h5 class="titulo-seccion">Información clínica</h5>
+
+        <div class="row g-3">
+
+            <div class="col-12">
+                <div class="dato">
+                    <small>Motivo de consulta</small>
+                    <p>{{ consulta.motivo_consulta }}</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="dato">
+                    <small>Síntomas</small>
+                    {% if consulta.sintomas %}
+                        <p>{{ consulta.sintomas }}</p>
+                    {% else %}
+                        <p class="vacio">Sin información registrada.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="dato">
+                    <small>Observaciones</small>
+                    {% if consulta.observaciones %}
+                        <p>{{ consulta.observaciones }}</p>
+                    {% else %}
+                        <p class="vacio">Sin información registrada.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h5 class="titulo-seccion">Evaluación y tratamiento</h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="dato">
+                    <small>Diagnóstico registrado por el médico</small>
+                    {% if consulta.diagnostico_registrado %}
+                        <p>{{ consulta.diagnostico_registrado }}</p>
+                    {% else %}
+                        <p class="vacio">Sin información registrada.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="dato">
+                    <small>Tratamiento indicado</small>
+                    {% if consulta.tratamiento %}
+                        <p>{{ consulta.tratamiento }}</p>
+                    {% else %}
+                        <p class="vacio">Sin información registrada.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h5 class="titulo-seccion">Signos y medidas registradas</h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-3">
+                <div class="dato">
+                    <small>Peso</small>
+                    <strong>
+                        {% if consulta.peso is not none %}
+                            {{ consulta.peso }} kg
+                        {% else %}
+                            No registrado
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="dato">
+                    <small>Altura</small>
+                    <strong>
+                        {% if consulta.altura is not none %}
+                            {{ consulta.altura }} cm
+                        {% else %}
+                            No registrada
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="dato">
+                    <small>Presión arterial</small>
+                    <strong>
+                        {{ consulta.presion_arterial or 'No registrada' }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="dato">
+                    <small>Temperatura</small>
+                    <strong>
+                        {% if consulta.temperatura is not none %}
+                            {{ consulta.temperatura }} °C
+                        {% else %}
+                            No registrada
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RECETAS MÉDICAS -->
+
+    <div class="panel">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <h5 class="titulo-seccion mb-0">Recetas médicas</h5>
+
+            {% if current_user.rol and current_user.rol.nombre == 'MEDICO'
+                  and consulta.cita.medico.id_usuario == current_user.id_usuario %}
+                <a href="{{ url_for('recetas.nueva', id_consulta=consulta.id_consulta) }}"
+                   class="btn btn-clinicare">
+                    + Registrar receta
+                </a>
+            {% endif %}
+        </div>
+
+        {% if consulta.recetas %}
+
+            {% for receta in consulta.recetas %}
+
+                <div class="dato mb-3">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                        <strong>Receta #{{ receta.id_receta }}</strong>
+
+                        {% if receta.estado == 'ACTIVA' %}
+                            <span class="badge bg-success">ACTIVA</span>
+                        {% elif receta.estado == 'ANULADA' %}
+                            <span class="badge bg-danger">ANULADA</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ receta.estado }}</span>
+                        {% endif %}
+
+                    </div>
+
+                    <small>Fecha de emisión</small>
+                    <p class="mb-3">
+                        {{ receta.fecha_emision.strftime('%d/%m/%Y %H:%M') }}
+                    </p>
+
+                    <small>Indicaciones generales</small>
+                    <p class="mb-3">{{ receta.indicaciones_generales }}</p>
+
+                    {% if receta.estado == 'ACTIVA'
+                          and current_user.rol
+                          and current_user.rol.nombre == 'MEDICO'
+                          and consulta.cita.medico.id_usuario == current_user.id_usuario %}
+
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            <a href="{{ url_for('recetas.editar', id_receta=receta.id_receta) }}"
+                               class="btn btn-sm btn-outline-primary">
+                                Editar
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('recetas.anular', id_receta=receta.id_receta) }}"
+                                  onsubmit="return confirm('¿Estás seguro de anular esta receta?');">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger">
+                                    Anular
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="vacio">
+                Todavía no existen recetas registradas para esta consulta.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="alert alert-info">
+        Este registro contiene información introducida por el profesional médico.
+        El sistema no genera diagnósticos automáticos.
+    </div>
+
+    <div class="text-end mb-4">
+        <a href="{{ url_for('consultas.index') }}"
+           class="btn btn-clinicare px-4">
+            Volver al listado
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

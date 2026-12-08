@@ -1,0 +1,542 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inventario de medicamentos | CLINICARE{% endblock %}
+
+{% block page_heading %}Inventario de medicamentos{% endblock %}
+
+{% block extra_css %}
+<style>
+    .inventario-page {
+        width: 100%;
+    }
+
+    .inventario-header {
+        background: linear-gradient(120deg, #087f8c, #0ca6a6);
+        color: white;
+        padding: 28px;
+        border-radius: 15px;
+        margin-bottom: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        box-shadow: 0 5px 18px rgba(8,127,140,.12);
+    }
+
+    .inventario-header h2 {
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .inventario-header p {
+        font-size: 13px;
+        margin: 0;
+        color: rgba(255,255,255,.88);
+    }
+
+    .btn-registrar {
+        background: white;
+        color: #087f8c;
+        border: 1px solid white;
+        border-radius: 8px;
+        padding: 11px 17px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: .2s;
+    }
+
+    .btn-registrar:hover {
+        background: #eaf7f7;
+        color: #06636d;
+        transform: translateY(-1px);
+    }
+
+    .inventario-card {
+        background: white;
+        border: 1px solid #e8eef2;
+        border-radius: 15px;
+        box-shadow: 0 4px 18px rgba(30,55,70,.045);
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+
+    .inventario-card-header {
+        padding: 20px 23px;
+        border-bottom: 1px solid #edf1f4;
+    }
+
+    .inventario-card-header h5 {
+        color: #243746;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 5px;
+    }
+
+    .inventario-card-header p {
+        color: #82919c;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .filtros-body {
+        padding: 22px 23px;
+    }
+
+    .filtros-body label {
+        color: #526674;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .filtros-body .form-control,
+    .filtros-body .form-select {
+        min-height: 42px;
+        border: 1px solid #dce5ea;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #344b59;
+    }
+
+    .filtros-body .form-control:focus,
+    .filtros-body .form-select:focus {
+        border-color: #087f8c;
+        box-shadow: 0 0 0 3px rgba(8,127,140,.1);
+    }
+
+    .btn-buscar {
+        background: #087f8c;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        min-height: 42px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .btn-buscar:hover {
+        background: #06636d;
+        color: white;
+    }
+
+    .btn-limpiar {
+        min-height: 42px;
+        border-radius: 8px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .tabla-inventario {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 950px;
+    }
+
+    .tabla-inventario thead th {
+        background: #eaf4f5;
+        color: #17636b;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        padding: 15px 13px;
+        white-space: nowrap;
+        border-bottom: 1px solid #e1ebed;
+    }
+
+    .tabla-inventario tbody td {
+        padding: 15px 13px;
+        border-bottom: 1px solid #edf1f4;
+        font-size: 13px;
+        color: #405563;
+        vertical-align: middle;
+    }
+
+    .tabla-inventario tbody tr:hover {
+        background: #f8fcfc;
+    }
+
+    .medicamento-nombre {
+        color: #243746;
+        font-weight: 700;
+    }
+
+    .medicamento-icono {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: #e5f5f5;
+        color: #087f8c;
+        margin-right: 8px;
+        font-size: 17px;
+    }
+
+    .precio {
+        font-weight: 700;
+        color: #243746;
+        white-space: nowrap;
+    }
+
+    .stock-numero {
+        font-weight: 700;
+        color: #243746;
+        font-size: 14px;
+    }
+
+    .stock-badge,
+    .estado-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .stock-agotado {
+        background: #fce8e8;
+        color: #b33b3b;
+    }
+
+    .stock-bajo {
+        background: #fff3d9;
+        color: #9b6900;
+    }
+
+    .stock-disponible {
+        background: #e1f5e8;
+        color: #237444;
+    }
+
+    .estado-activo {
+        background: #e1f5e8;
+        color: #237444;
+    }
+
+    .estado-inactivo {
+        background: #eceff2;
+        color: #66737d;
+    }
+
+    .btn-detalle {
+        background: #e5f1ff;
+        color: #2465a4;
+        border: none;
+        border-radius: 7px;
+        padding: 8px 11px;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    .btn-detalle:hover {
+        background: #d5e8ff;
+        color: #174f86;
+    }
+
+    .inventario-empty {
+        text-align: center;
+        padding: 55px 20px;
+        color: #82919c;
+    }
+
+    .inventario-empty i {
+        display: block;
+        font-size: 45px;
+        color: #9bbfc3;
+        margin-bottom: 14px;
+    }
+
+    .inventario-empty h5 {
+        color: #405563;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .inventario-empty p {
+        font-size: 13px;
+    }
+
+    .inventario-footer {
+        padding: 14px 22px;
+        background: #fbfcfd;
+        border-top: 1px solid #edf1f4;
+        color: #71828d;
+        font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+        .inventario-header {
+            padding: 21px;
+        }
+
+        .inventario-header h2 {
+            font-size: 20px;
+        }
+
+        .filtros-body {
+            padding: 17px;
+        }
+
+        .inventario-card-header {
+            padding: 17px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="inventario-page">
+
+    <div class="inventario-header">
+        <div>
+            <h2>
+                <i class="bi bi-capsule me-2"></i>
+                Inventario de medicamentos
+            </h2>
+            <p>
+                Administra los medicamentos y controla las existencias de la clínica.
+            </p>
+        </div>
+
+        <a href="{{ url_for('inventario.nuevo') }}" class="btn-registrar">
+            <i class="bi bi-plus-circle"></i>
+            Registrar medicamento
+        </a>
+    </div>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert alert-{{ categoria }} alert-dismissible fade show">
+                    {{ mensaje }}
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="inventario-card">
+
+        <div class="inventario-card-header">
+            <h5>
+                <i class="bi bi-funnel me-2 text-success"></i>
+                Buscar y filtrar medicamentos
+            </h5>
+            <p>Utiliza los filtros para localizar los productos del inventario.</p>
+        </div>
+
+        <div class="filtros-body">
+            <form method="GET" action="{{ url_for('inventario.index') }}">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-6">
+                        <label for="buscar">
+                            <i class="bi bi-search me-1"></i>
+                            Buscar medicamento
+                        </label>
+                        <input
+                            type="text"
+                            id="buscar"
+                            name="buscar"
+                            class="form-control"
+                            placeholder="Nombre, concentración o presentación"
+                            value="{{ buscar }}"
+                        >
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="estado">
+                            <i class="bi bi-toggle-on me-1"></i>
+                            Estado
+                        </label>
+                        <select name="estado" id="estado" class="form-select">
+                            <option value="ACTIVOS" {% if estado == 'ACTIVOS' %}selected{% endif %}>
+                                Activos
+                            </option>
+                            <option value="INACTIVOS" {% if estado == 'INACTIVOS' %}selected{% endif %}>
+                                Inactivos
+                            </option>
+                            <option value="TODOS" {% if estado == 'TODOS' %}selected{% endif %}>
+                                Todos
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-buscar flex-fill">
+                            <i class="bi bi-search me-1"></i>
+                            Buscar
+                        </button>
+
+                        <a href="{{ url_for('inventario.index') }}"
+                           class="btn btn-outline-secondary btn-limpiar">
+                            Limpiar
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="inventario-card">
+
+        <div class="inventario-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h5>
+                    <i class="bi bi-clipboard2-pulse me-2 text-success"></i>
+                    Listado de medicamentos
+                </h5>
+                <p>Consulta las existencias y el estado de cada medicamento.</p>
+            </div>
+
+            <span class="citas-counter"
+                  style="background:#e5f5f5;color:#087f8c;border-radius:20px;padding:8px 13px;font-size:12px;font-weight:700;">
+                {{ medicamentos|length }} registros
+            </span>
+        </div>
+
+        {% if medicamentos %}
+
+            <div class="table-responsive">
+                <table class="tabla-inventario">
+
+                    <thead>
+                        <tr>
+                            <th>Medicamento</th>
+                            <th>Concentración</th>
+                            <th>Presentación</th>
+                            <th>Precio unitario</th>
+                            <th>Stock actual</th>
+                            <th>Estado del stock</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for medicamento in medicamentos %}
+                            <tr>
+
+                                <td>
+                                    <span class="medicamento-icono">
+                                        <i class="bi bi-capsule"></i>
+                                    </span>
+                                    <span class="medicamento-nombre">
+                                        {{ medicamento.nombre }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ medicamento.concentracion or '—' }}
+                                </td>
+
+                                <td>
+                                    {{ medicamento.presentacion or '—' }}
+                                </td>
+
+                                <td class="precio">
+                                    Bs. {{ "%.2f"|format(medicamento.precio_unitario) }}
+                                </td>
+
+                                <td>
+                                    <span class="stock-numero">
+                                        {{ medicamento.stock_actual }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if medicamento.stock_actual == 0 %}
+                                        <span class="stock-badge stock-agotado">
+                                            <i class="bi bi-exclamation-circle me-1"></i>
+                                            Sin existencias
+                                        </span>
+                                    {% elif medicamento.stock_actual <= medicamento.stock_minimo %}
+                                        <span class="stock-badge stock-bajo">
+                                            <i class="bi bi-exclamation-triangle me-1"></i>
+                                            Stock bajo
+                                        </span>
+                                    {% else %}
+                                        <span class="stock-badge stock-disponible">
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            Disponible
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if medicamento.activo %}
+                                        <span class="estado-badge estado-activo">
+                                            Activo
+                                        </span>
+                                    {% else %}
+                                        <span class="estado-badge estado-inactivo">
+                                            Inactivo
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td class="text-center">
+                                    <a
+                                        href="{{ url_for('inventario.detalle', id_medicamento=medicamento.id_medicamento) }}"
+                                        class="btn-detalle"
+                                    >
+                                        <i class="bi bi-eye"></i>
+                                        Ver detalle
+                                    </a>
+                                </td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="inventario-empty">
+                <i class="bi bi-capsule-pill"></i>
+
+                <h5>No hay medicamentos registrados</h5>
+
+                <p>
+                    No se encontraron medicamentos para los filtros seleccionados.
+                </p>
+
+                <a href="{{ url_for('inventario.nuevo') }}"
+                   class="btn-registrar">
+                    <i class="bi bi-plus-circle"></i>
+                    Registrar primer medicamento
+                </a>
+            </div>
+
+        {% endif %}
+
+        <div class="inventario-footer">
+            <i class="bi bi-database me-1"></i>
+            Registros encontrados: <strong>{{ medicamentos|length }}</strong>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

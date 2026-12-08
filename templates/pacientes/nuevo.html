@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo paciente | CLINICARE</title>
+
+    <style>
+        :root {
+            --primary: #087f8c;
+            --primary-dark: #06636e;
+            --background: #f4f7fa;
+            --sidebar: #102d3b;
+            --text: #243746;
+            --muted: #82919c;
+            --border: #e9eef2;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* BARRA LATERAL */
+
+        .sidebar {
+            width: 255px;
+            background: var(--sidebar);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 30px;
+            border-bottom: 1px solid #ffffff18;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 11px;
+            color: #a9c0ca;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #8199a5;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 28px 12px 12px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #c4d2d9;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid #ffffff18;
+            padding-top: 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 38px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .topbar h3 {
+            font-size: 17px;
+            margin-top: 3px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #dff3f3;
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .user-info span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .content {
+            padding: 36px 38px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin: 9px 0;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FORMULARIO */
+
+        .form-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 28px;
+            box-shadow: 0 3px 12px #17384b08;
+        }
+
+        .form-section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .section-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #e5f5f5;
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            font-size: 15px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .required {
+            color: #d34b4b;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 43px;
+            padding: 11px 13px;
+            border: 1px solid #dce4e9;
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px #087f8c18;
+        }
+
+        .form-control::placeholder {
+            color: #aab5bc;
+        }
+
+        .form-help {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .field-errors {
+            color: #c0392b;
+            font-size: 11px;
+        }
+
+        .alert {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .alert-danger {
+            background: #fff0ef;
+            color: #a93226;
+            border: 1px solid #f5d0cc;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            padding-top: 23px;
+            border-top: 1px solid var(--border);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 19px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: .2s;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .button-secondary {
+            background: #f0f3f5;
+            color: #52616b;
+        }
+
+        .button-secondary:hover {
+            background: #e3e9ed;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                padding: 0 7px 20px;
+            }
+
+            .brand h2,
+            .brand span,
+            .menu-title,
+            .menu-text {
+                display: none;
+            }
+
+            .menu-link {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .content {
+                padding: 25px 15px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-panel {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .user-details {
+                display: none;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">+</div>
+            <div>
+                <h2>CLINICARE</h2>
+                <span>GESTIÓN MÉDICA INTEGRAL</span>
+            </div>
+        </div>
+
+        <div class="menu-title">GENERAL</div>
+
+        <a href="{{ url_for('dashboard.index') }}" class="menu-link">
+            <span class="menu-icon">▦</span>
+            <span class="menu-text">Panel principal</span>
+        </a>
+
+        <div class="menu-title">GESTIÓN CLÍNICA</div>
+
+        <a href="{{ url_for('pacientes.index') }}" class="menu-link active">
+            <span class="menu-icon">♙</span>
+            <span class="menu-text">Pacientes</span>
+        </a>
+
+        <a href="#" class="menu-link">
+            <span class="menu-icon">✚</span>
+            <span class="menu-text">Médicos</span>
+        </a>
+
+        <a href="#" class="menu-link">
+            <span class="menu-icon">▣</span>
+            <span class="menu-text">Citas médicas</span>
+        </a>
+
+        <a href="#" class="menu-link">
+            <span class="menu-icon">▤</span>
+            <span class="menu-text">Consultas</span>
+        </a>
+
+        <div class="menu-title">ADMINISTRACIÓN</div>
+
+        <a href="#" class="menu-link">
+            <span class="menu-icon">▧</span>
+            <span class="menu-text">Inventario</span>
+        </a>
+
+        <a href="#" class="menu-link">
+            <span class="menu-icon">＄</span>
+            <span class="menu-text">Pagos</span>
+        </a>
+
+        <div class="sidebar-footer">
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="menu-link logout-btn">
+                    <span class="menu-icon">↪</span>
+                    <span class="menu-text">Cerrar sesión</span>
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <small>CLINICARE / GESTIÓN CLÍNICA / PACIENTES</small>
+                <h3>Nuevo paciente</h3>
+            </div>
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    {{ current_user.nombres[0]|upper }}{{ current_user.apellidos[0]|upper }}
+                </div>
+
+                <div class="user-details">
+                    <strong>{{ current_user.nombres }} {{ current_user.apellidos }}</strong>
+                    <span>{{ current_user.rol.nombre }}</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="page-heading">
+                <span class="eyebrow">REGISTRO DE PACIENTES</span>
+                <h1>Registrar nuevo paciente</h1>
+                <p>Completa la información necesaria para incorporar un paciente al sistema.</p>
+            </div>
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensaje in mensajes %}
+                    <div class="alert alert-danger">
+                        {{ mensaje }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <div class="form-panel">
+
+                <form method="POST" action="{{ url_for('pacientes.nuevo') }}">
+
+                    {{ form.hidden_tag() }}
+
+                    <!-- INFORMACIÓN PERSONAL -->
+
+                    <div class="form-section">
+
+                        <div class="section-title">
+                            <div class="section-number">01</div>
+                            <div>
+                                <h2>Información personal</h2>
+                                <p>Datos principales de identificación del paciente.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                {{ form.numero_documento.label }}
+                                <span class="required">*</span>
+
+                                {{ form.numero_documento(
+                                    class="form-control",
+                                    placeholder="Ej. 12345678"
+                                ) }}
+
+                                {% for error in form.numero_documento.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form.fecha_nacimiento.label }}
+
+                                {{ form.fecha_nacimiento(class="form-control") }}
+
+                                {% for error in form.fecha_nacimiento.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form.nombres.label }}
+                                <span class="required">*</span>
+
+                                {{ form.nombres(
+                                    class="form-control",
+                                    placeholder="Ingrese los nombres"
+                                ) }}
+
+                                {% for error in form.nombres.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form.apellidos.label }}
+                                <span class="required">*</span>
+
+                                {{ form.apellidos(
+                                    class="form-control",
+                                    placeholder="Ingrese los apellidos"
+                                ) }}
+
+                                {% for error in form.apellidos.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form.sexo.label }}
+
+                                {{ form.sexo(class="form-control") }}
+
+                                {% for error in form.sexo.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- INFORMACIÓN DE CONTACTO -->
+
+                    <div class="form-section">
+
+                        <div class="section-title">
+                            <div class="section-number">02</div>
+                            <div>
+                                <h2>Información de contacto</h2>
+                                <p>Medios para comunicarse con el paciente.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                {{ form.telefono.label }}
+
+                                {{ form.telefono(
+                                    class="form-control",
+                                    placeholder="Número de teléfono"
+                                ) }}
+
+                                {% for error in form.telefono.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form.email.label }}
+
+                                {{ form.email(
+                                    class="form-control",
+                                    placeholder="correo@ejemplo.com"
+                                ) }}
+
+                                {% for error in form.email.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-group full">
+                                {{ form.direccion.label }}
+
+                                {{ form.direccion(
+                                    class="form-control",
+                                    placeholder="Dirección del paciente"
+                                ) }}
+
+                                {% for error in form.direccion.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONTACTO DE EMERGENCIA -->
+
+                    <div class="form-section">
+
+                        <div class="section-title">
+                            <div class="section-number">03</div>
+                            <div>
+                                <h2>Contacto de emergencia</h2>
+                                <p>Información de una persona de referencia.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                {{ form.contacto_emergencia.label }}
+
+                                {{ form.contacto_emergencia(
+                                    class="form-control",
+                                    placeholder="Nombre del contacto"
+                                ) }}
+
+                                {% for error in form.contacto_emergencia.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form.telefono_emergencia.label }}
+
+                                {{ form.telefono_emergencia(
+                                    class="form-control",
+                                    placeholder="Teléfono de emergencia"
+                                ) }}
+
+                                {% for error in form.telefono_emergencia.errors %}
+                                    <span class="field-errors">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTONES -->
+
+                    <div class="form-actions">
+
+                        <a href="{{ url_for('pacientes.index') }}"
+                           class="button button-secondary">
+                            Cancelar
+                        </a>
+
+                        {{ form.submit(class="button button-primary") }}
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar paciente | CLINICARE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f7f9;
+            color: #193747;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 190px;
+            height: 100vh;
+            background: #103443;
+            color: white;
+            padding: 24px 14px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            font-weight: normal;
+            color: #a9c5cc;
+            margin-top: 4px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d5e5e9;
+            text-decoration: none;
+            padding: 12px;
+            margin-top: 7px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #078b91;
+            color: white;
+        }
+
+        .main {
+            margin-left: 190px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: white;
+            padding: 22px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e7edef;
+        }
+
+        .topbar small {
+            color: #82939a;
+            font-size: 10px;
+        }
+
+        .content {
+            padding: 30px;
+            max-width: 1100px;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            font-size: 25px;
+            margin: 8px 0;
+        }
+
+        .heading p {
+            color: #819198;
+            font-size: 13px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 14px rgba(20, 55, 70, .04);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #edf1f3;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #dce5e8;
+            border-radius: 7px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #078b91;
+            box-shadow: 0 0 0 3px rgba(7, 139, 145, .1);
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 11px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 18px;
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #078b91;
+            color: white;
+        }
+
+        .secondary {
+            background: #eaf1f3;
+            color: #34515d;
+        }
+
+        .alert {
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .alert-danger {
+            background: #fce9e9;
+            color: #a52828;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 65px;
+                padding: 15px 7px;
+            }
+
+            .brand {
+                font-size: 12px;
+            }
+
+            .brand small {
+                display: none;
+            }
+
+            .sidebar a {
+                font-size: 10px;
+                padding: 10px 4px;
+            }
+
+            .main {
+                margin-left: 65px;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        CLINICARE
+        <small>GESTIÓN MÉDICA INTEGRAL</small>
+    </div>
+
+    <a href="{{ url_for('dashboard.index') }}">Panel principal</a>
+    <a href="{{ url_for('pacientes.index') }}" class="active">Pacientes</a>
+    <a href="{{ url_for('pacientes.nuevo') }}">+ Nuevo paciente</a>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <small>CLINICARE / GESTIÓN CLÍNICA</small>
+            <p>Editar paciente</p>
+        </div>
+
+        <div>
+            <strong>{{ current_user.nombres }} {{ current_user.apellidos }}</strong>
+            <small style="display:block;">{{ current_user.rol.nombre }}</small>
+        </div>
+    </header>
+
+    <section class="content">
+
+        <div class="heading">
+            <small>GESTIÓN DE PACIENTES</small>
+            <h1>Editar información del paciente</h1>
+            <p>Modifica los datos necesarios y guarda los cambios.</p>
+        </div>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert alert-danger">{{ mensaje }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            {{ form.hidden_tag() }}
+
+            <div class="card">
+                <h3>Información personal</h3>
+
+                <div class="grid">
+
+                    <div class="field">
+                        {{ form.numero_documento.label }}
+                        {{ form.numero_documento() }}
+                        {% for error in form.numero_documento.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="field">
+                        {{ form.fecha_nacimiento.label }}
+                        {{ form.fecha_nacimiento() }}
+                        {% for error in form.fecha_nacimiento.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="field">
+                        {{ form.nombres.label }}
+                        {{ form.nombres() }}
+                        {% for error in form.nombres.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="field">
+                        {{ form.apellidos.label }}
+                        {{ form.apellidos() }}
+                        {% for error in form.apellidos.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="field">
+                        {{ form.sexo.label }}
+                        {{ form.sexo() }}
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Información de contacto</h3>
+
+                <div class="grid">
+
+                    <div class="field">
+                        {{ form.telefono.label }}
+                        {{ form.telefono() }}
+                    </div>
+
+                    <div class="field">
+                        {{ form.email.label }}
+                        {{ form.email() }}
+                        {% for error in form.email.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="field">
+                        {{ form.direccion.label }}
+                        {{ form.direccion() }}
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Contacto de emergencia</h3>
+
+                <div class="grid">
+
+                    <div class="field">
+                        {{ form.contacto_emergencia.label }}
+                        {{ form.contacto_emergencia() }}
+                    </div>
+
+                    <div class="field">
+                        {{ form.telefono_emergencia.label }}
+                        {{ form.telefono_emergencia() }}
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="button primary">
+                    Guardar cambios
+                </button>
+
+                <a href="{{ url_for('pacientes.detalle', id_paciente=paciente.id_paciente) }}"
+                   class="button secondary">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+</main>
+
+</body>
+</html>

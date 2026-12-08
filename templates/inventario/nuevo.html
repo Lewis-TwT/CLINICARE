@@ -1,0 +1,428 @@
+
+{% extends "base.html" %}
+
+{% block title %}Nuevo medicamento | CLINICARE{% endblock %}
+
+{% block page_heading %}Registrar medicamento{% endblock %}
+
+{% block extra_css %}
+<style>
+    .medicamento-page {
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 10px 0 30px;
+    }
+
+    .volver-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #087f8c;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .volver-link:hover {
+        color: #065e67;
+    }
+
+    .formulario-banner {
+        background: linear-gradient(120deg, #087f8c, #0ca6a6);
+        color: white;
+        padding: 27px;
+        border-radius: 15px;
+        margin-bottom: 23px;
+        box-shadow: 0 5px 18px rgba(8,127,140,.12);
+    }
+
+    .formulario-banner h2 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .formulario-banner p {
+        font-size: 13px;
+        color: rgba(255,255,255,.88);
+        margin: 0;
+    }
+
+    .formulario-card {
+        background: white;
+        border: 1px solid #e8eef2;
+        border-radius: 15px;
+        box-shadow: 0 4px 18px rgba(30,55,70,.045);
+        overflow: hidden;
+    }
+
+    .formulario-card-header {
+        padding: 21px 25px;
+        border-bottom: 1px solid #edf1f4;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .formulario-card-header .icono {
+        width: 43px;
+        height: 43px;
+        background: #e5f5f5;
+        color: #087f8c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        font-size: 20px;
+    }
+
+    .formulario-card-header h5 {
+        font-size: 15px;
+        color: #243746;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    .formulario-card-header p {
+        color: #82919c;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .formulario-body {
+        padding: 27px;
+    }
+
+    .seccion-titulo {
+        color: #087f8c;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 17px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .campo-label {
+        display: block;
+        color: #405563;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .formulario-body .form-control {
+        min-height: 43px;
+        border: 1px solid #dce5ea;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #344b59;
+    }
+
+    .formulario-body textarea.form-control {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .formulario-body .form-control:focus {
+        border-color: #087f8c;
+        box-shadow: 0 0 0 3px rgba(8,127,140,.1);
+    }
+
+    .formulario-body .input-group-text {
+        background: #f2f7f8;
+        border-color: #dce5ea;
+        color: #526674;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 8px 0 0 8px;
+    }
+
+    .formulario-body .input-group .form-control {
+        border-radius: 0 8px 8px 0;
+    }
+
+    .ayuda-campo {
+        color: #82919c;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .error-campo {
+        color: #c0392b;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .formulario-nota {
+        background: #f0f8f8;
+        border: 1px solid #d9eeee;
+        border-radius: 10px;
+        padding: 14px 16px;
+        color: #42646a;
+        font-size: 12px;
+        margin-top: 23px;
+    }
+
+    .formulario-nota i {
+        color: #087f8c;
+        margin-right: 7px;
+    }
+
+    .formulario-footer {
+        padding: 19px 27px;
+        background: #fbfcfd;
+        border-top: 1px solid #edf1f4;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-cancelar {
+        border: 1px solid #d5dfe4;
+        color: #526674;
+        background: white;
+        border-radius: 8px;
+        padding: 10px 18px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .btn-cancelar:hover {
+        background: #f1f4f6;
+        color: #344b59;
+    }
+
+    .btn-guardar {
+        background: #087f8c;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 19px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .btn-guardar:hover {
+        background: #06636d;
+        color: white;
+    }
+
+    @media (max-width: 600px) {
+        .formulario-banner {
+            padding: 21px;
+        }
+
+        .formulario-body {
+            padding: 20px;
+        }
+
+        .formulario-footer {
+            padding: 17px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="medicamento-page">
+
+    <a href="{{ url_for('inventario.index') }}" class="volver-link">
+        <i class="bi bi-arrow-left"></i>
+        Volver al inventario
+    </a>
+
+    <div class="formulario-banner">
+        <h2>
+            <i class="bi bi-capsule me-2"></i>
+            Registrar medicamento
+        </h2>
+        <p>
+            Completa la información necesaria para incorporar un medicamento al inventario.
+        </p>
+    </div>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert alert-{{ categoria }} alert-dismissible fade show">
+                    {{ mensaje }}
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="formulario-card">
+
+        <div class="formulario-card-header">
+            <div class="icono">
+                <i class="bi bi-clipboard2-plus"></i>
+            </div>
+            <div>
+                <h5>Información del medicamento</h5>
+                <p>Introduce los datos del producto que deseas registrar.</p>
+            </div>
+        </div>
+
+        <div class="formulario-body">
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="seccion-titulo">
+                    <i class="bi bi-info-circle"></i>
+                    Datos generales
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        {{ form.nombre.label(class="campo-label") }}
+                        {{ form.nombre(class="form-control", placeholder="Nombre del medicamento") }}
+
+                        {% for error in form.nombre.errors %}
+                            <div class="error-campo">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.concentracion.label(class="campo-label") }}
+                        {{ form.concentracion(class="form-control", placeholder="Concentración, si corresponde") }}
+
+                        {% for error in form.concentracion.errors %}
+                            <div class="error-campo">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.presentacion.label(class="campo-label") }}
+                        {{ form.presentacion(class="form-control", placeholder="Ej. tabletas, frasco, cápsulas") }}
+
+                        {% for error in form.presentacion.errors %}
+                            <div class="error-campo">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.precio_unitario.label(class="campo-label") }}
+
+                        <div class="input-group">
+                            <span class="input-group-text">Bs.</span>
+                            {{ form.precio_unitario(class="form-control", placeholder="0.00") }}
+                        </div>
+
+                        {% for error in form.precio_unitario.errors %}
+                            <div class="error-campo">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="seccion-titulo">
+                    <i class="bi bi-box-seam"></i>
+                    Control de existencias
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        {{ form.stock_actual.label(class="campo-label") }}
+                        {{ form.stock_actual(class="form-control", placeholder="Cantidad inicial") }}
+
+                        <div class="ayuda-campo">
+                            Existencias iniciales al registrar el medicamento.
+                        </div>
+
+                        {% for error in form.stock_actual.errors %}
+                            <div class="error-campo">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.stock_minimo.label(class="campo-label") }}
+                        {{ form.stock_minimo(class="form-control", placeholder="Ej. 5") }}
+
+                        <div class="ayuda-campo">
+                            Cantidad mínima para generar una alerta de stock bajo.
+                        </div>
+
+                        {% for error in form.stock_minimo.errors %}
+                            <div class="error-campo">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="seccion-titulo">
+                    <i class="bi bi-card-text"></i>
+                    Información adicional
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        {{ form.descripcion.label(class="campo-label") }}
+                        {{ form.descripcion(
+                            class="form-control",
+                            rows="4",
+                            placeholder="Descripción adicional del medicamento"
+                        ) }}
+
+                        {% for error in form.descripcion.errors %}
+                            <div class="error-campo">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="formulario-nota">
+                    <i class="bi bi-info-circle-fill"></i>
+                    Verifica los datos y las existencias antes de guardar el registro.
+                </div>
+
+                <div class="formulario-footer mx-n4 mb-n4 mt-4"
+                     style="margin-left:-27px !important;margin-right:-27px !important;margin-bottom:-27px !important;">
+                    <a href="{{ url_for('inventario.index') }}"
+                       class="btn-cancelar">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+                    </a>
+
+                    {{ form.submit(class="btn-guardar", value="Guardar medicamento") }}
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

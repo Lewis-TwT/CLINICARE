@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes | CLINICARE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #087f8c;
+            --primary-dark: #06636e;
+            --background: #f4f7fa;
+            --sidebar: #102d3b;
+            --text: #243746;
+            --muted: #82919c;
+            --border: #e9eef2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: var(--sidebar);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 30px;
+            border-bottom: 1px solid #ffffff18;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 11px;
+            color: #a9c0ca;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #8199a5;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 28px 12px 12px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #c4d2d9;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid #ffffff18;
+            padding-top: 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 38px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .topbar h3 {
+            font-size: 17px;
+            margin-top: 3px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #dff3f3;
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .user-info span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .content {
+            padding: 36px 38px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin: 9px 0;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 23px;
+            box-shadow: 0 3px 12px #17384b08;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            font-size: 17px;
+        }
+
+        .panel-header span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .search-form input,
+        .search-form select {
+            border: 1px solid #dce4e9;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            outline: none;
+            background: white;
+            color: var(--text);
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .search-form select {
+            min-width: 145px;
+        }
+
+        .search-form input:focus,
+        .search-form select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px #087f8c18;
+        }
+
+        .search-button {
+            background: #e8f5f5;
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 0 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background: #d5eeee;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 12px;
+            background: #f7f9fb;
+            color: #738490;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 12px;
+            font-size: 12px;
+            border-bottom: 1px solid #edf1f4;
+        }
+
+        tbody tr:hover {
+            background: #fafcfd;
+        }
+
+        .patient-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .document {
+            color: var(--muted);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .status-active {
+            background: #e5f5ec;
+            color: #197447;
+        }
+
+        .status-inactive {
+            background: #fce9e9;
+            color: #b42318;
+        }
+
+        .detail-link {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 6px;
+            background: #e8f5f5;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .detail-link:hover {
+            background: #d5eeee;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 15px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            color: var(--text);
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            font-size: 12px;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .flash-success {
+            background: #e5f5ec;
+            color: #17663c;
+        }
+
+        .flash-danger {
+            background: #fce9e9;
+            color: #a52828;
+        }
+
+        .flash-warning {
+            background: #fff4dc;
+            color: #8a5a00;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                padding: 0 7px 20px;
+            }
+
+            .brand h2,
+            .brand span,
+            .menu-title,
+            .menu-text {
+                display: none;
+            }
+
+            .menu-link {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .content {
+                padding: 25px 15px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .user-details {
+                display: none;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form input,
+            .search-form select {
+                width: 100%;
+            }
+
+            .search-button {
+                padding: 12px;
+            }
+
+            .panel-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">+</div>
+            <div>
+                <h2>CLINICARE</h2>
+                <span>GESTIÓN MÉDICA INTEGRAL</span>
+            </div>
+        </div>
+
+        <div class="menu-title">GENERAL</div>
+
+        <a href="{{ url_for('dashboard.index') }}" class="menu-link">
+            <span class="menu-icon">⌂</span>
+            <span class="menu-text">Panel principal</span>
+        </a>
+
+        <div class="menu-title">GESTIÓN CLÍNICA</div>
+
+        <a href="{{ url_for('pacientes.index') }}" class="menu-link active">
+            <span class="menu-icon">♙</span>
+            <span class="menu-text">Pacientes</span>
+        </a>
+
+        <a href="{{ url_for('medicos.listar_medicos') }}" class="menu-link">
+            <span class="menu-icon">✚</span>
+            <span class="menu-text">Médicos</span>
+        </a>
+
+        <a href="{{ url_for('consultorios.index') }}" class="menu-link">
+            <span class="menu-icon">⌂</span>
+            <span class="menu-text">Consultorios</span>
+        </a>
+
+        <a href="{{ url_for('citas.listado_citas') }}" class="menu-link">
+            <span class="menu-icon">▦</span>
+            <span class="menu-text">Citas médicas</span>
+        </a>
+
+        <a href="{{ url_for('consultas.index') }}" class="menu-link">
+            <span class="menu-icon">▤</span>
+            <span class="menu-text">Consultas clínicas</span>
+        </a>
+
+        {% if current_user.rol and current_user.rol.nombre == 'MEDICO' %}
+        <a href="{{ url_for('antecedentes.index') }}" class="menu-link">
+            <span class="menu-icon">▣</span>
+            <span class="menu-text">Antecedentes médicos</span>
+        </a>
+        {% endif %}
+
+        {% if current_user.rol and current_user.rol.nombre in ['ADMINISTRADOR', 'FARMACIA', 'CAJERO'] %}
+
+        <div class="menu-title">ADMINISTRACIÓN</div>
+
+        {% if current_user.rol.nombre in ['ADMINISTRADOR', 'FARMACIA'] %}
+        <a href="{{ url_for('inventario.index') }}" class="menu-link">
+            <span class="menu-icon">▥</span>
+            <span class="menu-text">Inventario</span>
+        </a>
+        {% endif %}
+
+        {% if current_user.rol.nombre in ['ADMINISTRADOR', 'CAJERO'] %}
+        <a href="{{ url_for('pagos.index') }}" class="menu-link">
+            <span class="menu-icon">Bs</span>
+            <span class="menu-text">Pagos</span>
+        </a>
+        {% endif %}
+
+        {% endif %}
+
+        <div class="sidebar-footer">
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="menu-link logout-btn">
+                    <span class="menu-icon">⇥</span>
+                    <span class="menu-text">Cerrar sesión</span>
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <small>CLINICARE / GESTIÓN CLÍNICA</small>
+                <h3>Pacientes</h3>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">
+                    {{ current_user.nombres[0]|upper }}{{ current_user.apellidos[0]|upper }}
+                </div>
+
+                <div class="user-details">
+                    <strong>{{ current_user.nombres }} {{ current_user.apellidos }}</strong>
+                    <span>{{ current_user.rol.nombre if current_user.rol else 'Usuario' }}</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensaje in mensajes %}
+                    <div class="flash flash-{{ categoria }}">
+                        {{ mensaje }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">GESTIÓN DE PACIENTES</span>
+                    <h1>Directorio de pacientes</h1>
+                    <p>Consulta y administra la información de los pacientes registrados.</p>
+                </div>
+
+                <a href="{{ url_for('pacientes.nuevo') }}" class="button">
+                    <span>+</span>
+                    Nuevo paciente
+                </a>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Pacientes registrados</h2>
+                    <span>{{ pacientes|length }} registros encontrados</span>
+                </div>
+
+                <form method="GET"
+                      action="{{ url_for('pacientes.index') }}"
+                      class="search-form">
+
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ busqueda }}"
+                        placeholder="Buscar por nombre, apellido o documento..."
+                    >
+
+                    <select name="estado">
+                        <option value="ACTIVO" {% if estado == 'ACTIVO' %}selected{% endif %}>
+                            Activos
+                        </option>
+
+                        <option value="INACTIVO" {% if estado == 'INACTIVO' %}selected{% endif %}>
+                            Inactivos
+                        </option>
+
+                        <option value="TODOS" {% if estado == 'TODOS' %}selected{% endif %}>
+                            Todos
+                        </option>
+                    </select>
+
+                    <button type="submit" class="search-button">
+                        Buscar
+                    </button>
+
+                </form>
+
+                {% if pacientes %}
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Documento</th>
+                                    <th>Paciente</th>
+                                    <th>Teléfono</th>
+                                    <th>Correo electrónico</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for paciente in pacientes %}
+                                    <tr>
+                                        <td class="document">
+                                            {{ paciente.numero_documento }}
+                                        </td>
+
+                                        <td class="patient-name">
+                                            {{ paciente.nombres }} {{ paciente.apellidos }}
+                                        </td>
+
+                                        <td>
+                                            {{ paciente.telefono or "No registrado" }}
+                                        </td>
+
+                                        <td>
+                                            {{ paciente.email or "No registrado" }}
+                                        </td>
+
+                                        <td>
+                                            {% if paciente.activo %}
+                                                <span class="status status-active">ACTIVO</span>
+                                            {% else %}
+                                                <span class="status status-inactive">INACTIVO</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <a class="detail-link"
+                                               href="{{ url_for('pacientes.detalle', id_paciente=paciente.id_paciente) }}">
+                                                Ver detalle
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+
+                    <div class="empty">
+                        <div class="empty-icon">♙</div>
+
+                        <h3>
+                            {% if busqueda %}
+                                No se encontraron pacientes
+                            {% elif estado == 'INACTIVO' %}
+                                No hay pacientes inactivos
+                            {% else %}
+                                Todavía no hay pacientes registrados
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            {% if busqueda %}
+                                Intenta realizar otra búsqueda con diferentes datos.
+                            {% elif estado == 'INACTIVO' %}
+                                Los pacientes desactivados aparecerán aquí.
+                            {% else %}
+                                Cuando registres pacientes, aparecerán en este directorio.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

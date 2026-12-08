@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel principal | CLINICARE</title>
+
+    <style>
+        :root {
+            --primary: #087f8c;
+            --primary-dark: #06636e;
+            --background: #f4f7fa;
+            --sidebar: #102d3b;
+            --text: #243746;
+            --muted: #82919c;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: var(--sidebar);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 30px;
+            border-bottom: 1px solid #ffffff18;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 11px;
+            color: #a9c0ca;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #8199a5;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 28px 12px 12px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #c4d2d9;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            background: #087f8c;
+            color: white;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid #ffffff18;
+            padding-top: 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            min-height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 38px;
+            border-bottom: 1px solid #e9eef2;
+        }
+
+        .topbar small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .topbar h3 {
+            font-size: 17px;
+            margin-top: 3px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #dff3f3;
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .user-info span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .content {
+            padding: 36px 38px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome .eyebrow {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            margin: 9px 0;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 28px 0 17px;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e9eef2;
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: 0 3px 12px #17384b08;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #e5f5f5;
+            font-size: 20px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .module-card {
+            display: block;
+            background: white;
+            border: 1px solid #e9eef2;
+            border-radius: 13px;
+            padding: 22px;
+            transition: .2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .module-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px #17384b12;
+            border-color: #b5dfe2;
+        }
+
+        .module-card .module-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #e5f5f5;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .module-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .module-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .module-status {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary-dark);
+            background: #e5f5f5;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .notice {
+            background: #eaf5f7;
+            border: 1px solid #d3e9ed;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-top: 25px;
+            color: #37616b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            background: #e5f5ec;
+            color: #17663c;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1050px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .module-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                padding: 0 7px 20px;
+            }
+
+            .brand h2,
+            .brand span,
+            .menu-title,
+            .menu-link .menu-text {
+                display: none;
+            }
+
+            .menu-link {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .topbar {
+                padding: 12px 15px;
+            }
+
+            .content {
+                padding: 25px 15px;
+            }
+
+            .stats,
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-info .user-details {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">+</div>
+            <div>
+                <h2>CLINICARE</h2>
+                <span>GESTIÓN MÉDICA INTEGRAL</span>
+            </div>
+        </div>
+
+        <div class="menu-title">GENERAL</div>
+
+        <a href="{{ url_for('dashboard.index') }}" class="menu-link active">
+            <span class="menu-icon">▦</span>
+            <span class="menu-text">Panel principal</span>
+        </a>
+
+        <div class="menu-title">GESTIÓN CLÍNICA</div>
+
+        <a href="{{ url_for('pacientes.index') }}" class="menu-link">
+            <span class="menu-icon">♙</span>
+            <span class="menu-text">Pacientes</span>
+        </a>
+
+        <a href="{{ url_for('medicos.listar_medicos') }}" class="menu-link">
+            <span class="menu-icon">✚</span>
+            <span class="menu-text">Médicos</span>
+        </a>
+
+        <a href="{{ url_for('consultorios.index') }}" class="menu-link">
+            <span class="menu-icon">▣</span>
+            <span class="menu-text">Consultorios</span>
+        </a>
+
+        <a href="{{ url_for('citas.listado_citas') }}" class="menu-link">
+            <span class="menu-icon">▦</span>
+            <span class="menu-text">Citas médicas</span>
+        </a>
+
+        <a href="{{ url_for('consultas.index') }}" class="menu-link">
+            <span class="menu-icon">▤</span>
+            <span class="menu-text">Consultas clínicas</span>
+        </a>
+
+        {% if current_user.rol.nombre == 'MEDICO' %}
+        <a href="{{ url_for('antecedentes.index') }}" class="menu-link">
+            <span class="menu-icon">♡</span>
+            <span class="menu-text">Antecedentes médicos</span>
+        </a>
+        {% endif %}
+
+        <div class="menu-title">ADMINISTRACIÓN</div>
+
+        <a href="{{ url_for('medicos.especialidades') }}" class="menu-link">
+            <span class="menu-icon">⚕</span>
+            <span class="menu-text">Especialidades</span>
+        </a>
+
+        <a href="{{ url_for('citas.horarios') }}" class="menu-link">
+            <span class="menu-icon">◷</span>
+            <span class="menu-text">Horarios médicos</span>
+        </a>
+
+        <div class="sidebar-footer">
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="menu-link logout-btn">
+                    <span class="menu-icon">↪</span>
+                    <span class="menu-text">Cerrar sesión</span>
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <small>CLINICARE / GENERAL</small>
+                <h3>Panel principal</h3>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">
+                    {{ current_user.nombres[0]|upper }}{{ current_user.apellidos[0]|upper }}
+                </div>
+                <div class="user-details">
+                    <strong>{{ current_user.nombres }} {{ current_user.apellidos }}</strong>
+                    <span>{{ current_user.rol.nombre }}</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensaje in mensajes %}
+                    <div class="flash">{{ mensaje }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <div class="welcome">
+                <span class="eyebrow">CENTRO DE CONTROL</span>
+                <h1>¡Bienvenido, {{ current_user.nombres }}!</h1>
+                <p>
+                    Desde aquí puedes acceder a las principales funciones
+                    de gestión clínica y administrativa.
+                </p>
+            </div>
+
+            <div class="section-heading">
+                <h2>Resumen general</h2>
+                <span>Estadísticas pendientes de conectar</span>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">♙</div>
+                    </div>
+                    <h3>—</h3>
+                    <p>Pacientes registrados</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">✚</div>
+                    </div>
+                    <h3>—</h3>
+                    <p>Médicos registrados</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">▣</div>
+                    </div>
+                    <h3>—</h3>
+                    <p>Citas programadas</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">＄</div>
+                    </div>
+                    <h3>—</h3>
+                    <p>Pagos registrados</p>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Módulos del sistema</h2>
+                <span>Selecciona un módulo para ingresar</span>
+            </div>
+
+            <div class="module-grid">
+
+                <a href="{{ url_for('pacientes.index') }}" class="module-card">
+                    <div class="module-icon">♙</div>
+                    <h3>Gestión de pacientes</h3>
+                    <p>
+                        Registra, consulta y administra la información
+                        de los pacientes del centro médico.
+                    </p>
+                    <span class="module-status">ABRIR MÓDULO</span>
+                </a>
+
+                <a href="{{ url_for('medicos.listar_medicos') }}" class="module-card">
+                    <div class="module-icon">✚</div>
+                    <h3>Gestión de médicos</h3>
+                    <p>
+                        Administra los datos profesionales, especialidades
+                        y personal médico.
+                    </p>
+                    <span class="module-status">ABRIR MÓDULO</span>
+                </a>
+
+                <a href="{{ url_for('citas.listado_citas') }}" class="module-card">
+                    <div class="module-icon">▣</div>
+                    <h3>Citas médicas</h3>
+                    <p>
+                        Organiza las citas, asigna médicos y controla
+                        el estado de cada atención.
+                    </p>
+                    <span class="module-status">ABRIR MÓDULO</span>
+                </a>
+
+                <a href="{{ url_for('consultas.index') }}" class="module-card">
+                    <div class="module-icon">▤</div>
+                    <h3>Consultas clínicas</h3>
+                    <p>
+                        Registra las atenciones, observaciones y datos
+                        clínicos ingresados por el médico.
+                    </p>
+                    <span class="module-status">ABRIR MÓDULO</span>
+                </a>
+
+                {% if current_user.rol.nombre == 'MEDICO' %}
+                <a href="{{ url_for('antecedentes.index') }}" class="module-card">
+                    <div class="module-icon">♡</div>
+                    <h3>Antecedentes médicos</h3>
+                    <p>
+                        Consulta, registra y actualiza los antecedentes
+                        médicos de los pacientes.
+                    </p>
+                    <span class="module-status">ABRIR MÓDULO</span>
+                </a>
+                {% endif %}
+
+                <a href="{{ url_for('consultorios.index') }}" class="module-card">
+                    <div class="module-icon">▣</div>
+                    <h3>Consultorios</h3>
+                    <p>
+                        Administra los espacios físicos disponibles
+                        para la atención médica.
+                    </p>
+                    <span class="module-status">ABRIR MÓDULO</span>
+                </a>
+
+                <a href="{{ url_for('medicos.especialidades') }}" class="module-card">
+                    <div class="module-icon">⚕</div>
+                    <h3>Especialidades médicas</h3>
+                    <p>
+                        Gestiona las especialidades disponibles
+                        en el centro médico.
+                    </p>
+                    <span class="module-status">ABRIR MÓDULO</span>
+                </a>
+
+                <a href="{{ url_for('citas.horarios') }}" class="module-card">
+                    <div class="module-icon">◷</div>
+                    <h3>Horarios médicos</h3>
+                    <p>
+                        Consulta y administra los horarios de atención
+                        de los profesionales médicos.
+                    </p>
+                    <span class="module-status">ABRIR MÓDULO</span>
+                </a>
+
+            </div>
+
+            <div class="notice">
+                <strong>Información del sistema:</strong>
+                CLINICARE centraliza la gestión administrativa y clínica.
+                La información clínica es registrada por el personal autorizado;
+                el sistema no realiza diagnósticos médicos automáticos.
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

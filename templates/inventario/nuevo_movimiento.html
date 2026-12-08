@@ -1,0 +1,131 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registrar movimiento | CLINICARE{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <a href="{{ url_for('inventario.detalle', id_medicamento=medicamento.id_medicamento) }}"
+           class="text-decoration-none">
+            ← Volver al medicamento
+        </a>
+
+        <h2 class="fw-bold mt-3 mb-1">Registrar movimiento</h2>
+        <p class="text-muted mb-0">{{ medicamento.nombre }}</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Existencias actuales</h5>
+
+                    <h1 class="display-4 fw-bold text-primary">
+                        {{ medicamento.stock_actual }}
+                    </h1>
+
+                    <p class="text-muted mb-3">Unidades disponibles en inventario</p>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Stock mínimo</span>
+                        <strong>{{ medicamento.stock_minimo }}</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Estado</span>
+
+                        {% if medicamento.stock_actual == 0 %}
+                            <span class="badge bg-danger">Sin existencias</span>
+                        {% elif medicamento.stock_actual <= medicamento.stock_minimo %}
+                            <span class="badge bg-warning text-dark">Stock bajo</span>
+                        {% else %}
+                            <span class="badge bg-success">Disponible</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">Datos del movimiento</h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    {% with mensajes = get_flashed_messages(with_categories=true) %}
+                        {% if mensajes %}
+                            {% for categoria, mensaje in mensajes %}
+                                <div class="alert alert-{{ categoria }} alert-dismissible fade show">
+                                    {{ mensaje }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            {{ form.tipo.label(class="form-label fw-semibold") }}
+                            {{ form.tipo(class="form-select") }}
+
+                            {% for error in form.tipo.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+
+                            <div class="form-text">
+                                Entrada aumenta las existencias; salida las disminuye.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.cantidad.label(class="form-label fw-semibold") }}
+                            {{ form.cantidad(class="form-control", placeholder="Ingresa una cantidad mayor que cero") }}
+
+                            {% for error in form.cantidad.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.motivo.label(class="form-label fw-semibold") }}
+                            {{ form.motivo(class="form-control", placeholder="Ej. Recepción de inventario o salida registrada") }}
+
+                            {% for error in form.motivo.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="alert alert-info">
+                            <strong>Importante:</strong>
+                            el sistema no permitirá registrar una salida superior a las existencias disponibles.
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url_for('inventario.detalle', id_medicamento=medicamento.id_medicamento) }}"
+                               class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                            {{ form.submit(class="btn btn-primary") }}
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

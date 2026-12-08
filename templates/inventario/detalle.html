@@ -1,0 +1,172 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detalle del medicamento | CLINICARE{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <a href="{{ url_for('inventario.index') }}" class="text-decoration-none">
+            ← Volver al inventario
+        </a>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mt-3">
+            <div>
+                <h2 class="fw-bold mb-1">{{ medicamento.nombre }}</h2>
+                <p class="text-muted mb-0">Información y control de existencias</p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0">
+                {% if medicamento.activo %}
+                    <a href="{{ url_for('inventario.editar', id_medicamento=medicamento.id_medicamento) }}"
+                       class="btn btn-outline-primary">
+                        Editar
+                    </a>
+
+                    <a href="{{ url_for('movimientos.nuevo', id_medicamento=medicamento.id_medicamento) }}"
+                       class="btn btn-primary">
+                        Registrar movimiento
+                    </a>
+                {% endif %}
+
+                <a href="{{ url_for('movimientos.historial', id_medicamento=medicamento.id_medicamento) }}"
+                   class="btn btn-outline-secondary">
+                    Historial
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert alert-{{ categoria }} alert-dismissible fade show">
+                    {{ mensaje }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Stock actual</p>
+                    <h2 class="fw-bold mb-1">{{ medicamento.stock_actual }}</h2>
+                    {% if medicamento.stock_actual == 0 %}
+                        <span class="badge bg-danger">Sin existencias</span>
+                    {% elif medicamento.stock_actual <= medicamento.stock_minimo %}
+                        <span class="badge bg-warning text-dark">Stock bajo</span>
+                    {% else %}
+                        <span class="badge bg-success">Disponible</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Stock mínimo</p>
+                    <h2 class="fw-bold mb-1">{{ medicamento.stock_minimo }}</h2>
+                    <span class="text-muted small">Nivel de alerta configurado</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Precio unitario</p>
+                    <h2 class="fw-bold mb-1">
+                        Bs. {{ "%.2f"|format(medicamento.precio_unitario) }}
+                    </h2>
+                    <span class="text-muted small">Valor registrado por unidad</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Datos generales</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <span class="text-muted small">Nombre</span>
+                    <p class="fw-semibold mb-0">{{ medicamento.nombre }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-muted small">Concentración</span>
+                    <p class="fw-semibold mb-0">{{ medicamento.concentracion or 'No especificada' }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-muted small">Presentación</span>
+                    <p class="fw-semibold mb-0">{{ medicamento.presentacion or 'No especificada' }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-muted small">Estado del registro</span>
+                    <p class="mb-0">
+                        {% if medicamento.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="col-12">
+                    <span class="text-muted small">Descripción</span>
+                    <p class="mb-0">{{ medicamento.descripcion or 'Sin descripción adicional.' }}</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h5 class="fw-bold mb-1">Estado del registro</h5>
+                <p class="text-muted mb-0">
+                    {% if medicamento.activo %}
+                        El medicamento está habilitado para operaciones de inventario.
+                    {% else %}
+                        El medicamento está inactivo y no admite nuevos movimientos.
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if medicamento.activo %}
+                <form method="POST"
+                      action="{{ url_for('inventario.desactivar', id_medicamento=medicamento.id_medicamento) }}"
+                      onsubmit="return confirm('¿Deseas desactivar este medicamento?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-outline-danger">
+                        Desactivar medicamento
+                    </button>
+                </form>
+            {% else %}
+                <form method="POST"
+                      action="{{ url_for('inventario.reactivar', id_medicamento=medicamento.id_medicamento) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-outline-success">
+                        Reactivar medicamento
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

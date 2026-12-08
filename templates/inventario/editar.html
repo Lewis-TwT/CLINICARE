@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+
+{% block title %}Editar medicamento | CLINICARE{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <a href="{{ url_for('inventario.detalle', id_medicamento=medicamento.id_medicamento) }}"
+           class="text-decoration-none">
+            ← Volver al detalle
+        </a>
+
+        <h2 class="fw-bold mt-3 mb-1">Editar medicamento</h2>
+        <p class="text-muted">
+            Modifica la información de {{ medicamento.nombre }}.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Información del medicamento</h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        {{ form.nombre.label(class="form-label fw-semibold") }}
+                        {{ form.nombre(class="form-control") }}
+                        {% for error in form.nombre.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.concentracion.label(class="form-label fw-semibold") }}
+                        {{ form.concentracion(class="form-control") }}
+                        {% for error in form.concentracion.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.presentacion.label(class="form-label fw-semibold") }}
+                        {{ form.presentacion(class="form-control") }}
+                        {% for error in form.presentacion.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.precio_unitario.label(class="form-label fw-semibold") }}
+                        <div class="input-group">
+                            <span class="input-group-text">Bs.</span>
+                            {{ form.precio_unitario(class="form-control") }}
+                        </div>
+                        {% for error in form.precio_unitario.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.stock_minimo.label(class="form-label fw-semibold") }}
+                        {{ form.stock_minimo(class="form-control") }}
+                        <div class="form-text">
+                            Umbral para identificar existencias bajas.
+                        </div>
+                        {% for error in form.stock_minimo.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Stock actual</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            value="{{ medicamento.stock_actual }}"
+                            disabled
+                        >
+                        <div class="form-text">
+                            El stock se modifica mediante entradas y salidas de inventario.
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        {{ form.descripcion.label(class="form-label fw-semibold") }}
+                        {{ form.descripcion(class="form-control", rows="4") }}
+                        {% for error in form.descripcion.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a
+                        href="{{ url_for('inventario.detalle', id_medicamento=medicamento.id_medicamento) }}"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancelar
+                    </a>
+
+                    {{ form.submit(class="btn btn-primary", value="Guardar cambios") }}
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
